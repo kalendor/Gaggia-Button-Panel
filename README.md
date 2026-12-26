@@ -4,7 +4,7 @@ A three-button controller for a Gaggia Classic E24 with GaggiMate Pro. A Seeed S
 
 **[Open the illustrated build guide](https://kalendor.github.io/Gaggia-Button-Panel/)** · [Parts](docs/parts.csv) · [Placement](docs/01-components-symbols.svg) · [Jumpers](docs/02-connections-symbols.svg) · [Hole map](docs/holes.csv)
 
-![Panel illustration](docs/panel.svg)
+![Gaggia Classic front panel](docs/panel.svg)
 
 ## Before building
 
