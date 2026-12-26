@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 405">
+<defs>
+<pattern id="h" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="#352015" stroke-width="1"/></pattern>
+<g id="button"><circle r="40" fill="#fff6e8"/><circle r="34" fill="#261a12"/><circle r="28" fill="#261a12" stroke="currentColor" stroke-width="4"/></g>
+</defs>
+<circle cx="255" cy="203" r="198" fill="#eac7a1"/>
+<g stroke="#301e14" stroke-width="3" fill="#faf0df" stroke-linecap="round" stroke-linejoin="round">
+<path d="M53 69l32-34h340l24 34v249l-27 40H53Z"/>
+<path d="M422 69l27-1v250l-27 40Z" fill="url(#h)"/>
+<path d="M53 69h369v289H53Z"/><path d="M53 201h369v118H53Z" fill="#40271a"/>
+<path d="M53 186h369v15H53ZM53 317h369v12H53Z" fill="url(#h)"/>
+<path d="M86 48h334M80 56h346M83 344h310"/>
+<use href="#button" x="123" y="128" color="#f58a38"/><use href="#button" x="238" y="128" color="#f58a38"/><use href="#button" x="353" y="128" color="#9b8972"/>
+<g fill="none" stroke="#fff6e8" stroke-width="3"><path d="M123 111v16m-8-11a15 15 0 1 0 16 0M222 120h26q0 17-13 17t-13-17M248 122q13 3-1 9m-26 10h30M342 142c13-13-10-17 2-28m8 28c13-13-10-17 2-28m8 28c13-13-10-17 2-28"/></g>
+<path d="M167 201h132v17H167ZM177 218h114l-10 27h-96ZM202 245h60v9h-60Z"/>
+<path d="M288 222h65v16h-69Z"/><rect x="332" y="215" width="174" height="31" rx="13" fill="#b74814"/><path d="M347 222h144" stroke="#f1a569"/>
+<path d="M222 256v24m19-24v24" stroke="#eb7936" stroke-width="5"/>
+<path d="M177 277h110q-4 36-55 36t-55-36M286 281q42-10 12 13l-19 6"/><path d="M168 314h128" stroke="#fff6e8"/>
+<path d="M93 203v56l30 28" stroke="#faf0df" fill="none" stroke-width="9"/>
+<path d="M74 359h48v9H74Zm278 0h48v9h-48Z" fill="#301e14"/>
+</g></svg>
+

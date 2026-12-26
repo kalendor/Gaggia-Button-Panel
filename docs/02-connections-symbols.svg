@@ -1,0 +1,658 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3750" height="3630" viewBox="0 0 3750 3630">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="65" y="70" font-family="Arial" font-size="48" fill="#172b43" font-weight="bold">Every insulated connection • nine-PC817C / D10 board</text>
+<text x="65" y="120" font-family="Arial" font-size="28" fill="#172b43" font-weight="normal">Matching component symbols beside every component path. Not physical wire routing. Use the white-board drawing to locate holes. All power OFF while wiring.</text>
+<text x="65" y="165" font-family="Arial" font-size="28" fill="#172b43" font-weight="normal">A–E share copper within each row; F–J share copper within each row. Do not solder a wire to intermediate holes.</text>
+<text x="65" y="210" font-family="Arial" font-size="28" fill="#172b43" font-weight="normal">Rails: left outer = 5V (red) • left inner = GND • right inner = GND • right outer = 3V3 (amber)</text>
+<text x="65" y="255" font-family="Arial" font-size="28" fill="#172b43" font-weight="normal">Board hole names are not ESP32 pin names. A27 is an access hole for XIAO D10 / GPIO18.</text>
+<text x="65" y="325" font-family="Arial" font-size="33" fill="#172b43" font-weight="bold">1  Plain insulated jumpers</text>
+<path d="M65,342 L1225,342" stroke="#9daab6" stroke-width="2" fill="none"/>
+<text x="1295" y="325" font-family="Arial" font-size="33" fill="#172b43" font-weight="bold">2  Component lead / wire extensions</text>
+<path d="M1295,342 L2455,342" stroke="#9daab6" stroke-width="2" fill="none"/>
+<text x="2525" y="325" font-family="Arial" font-size="33" fill="#172b43" font-weight="bold">3  External wires</text>
+<path d="M2525,342 L3685,342" stroke="#9daab6" stroke-width="2" fill="none"/>
+<rect x="65" y="365" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="79" y="392" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">W01</text>
+<text x="275" y="392" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">I3</text>
+<text x="825" y="392" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Right GND rail</text>
+<path d="M290,418 L1065,418" stroke="#374151" stroke-width="4" fill="none"/>
+<circle cx="290" cy="418" r="7" fill="#374151"/>
+<circle cx="1065" cy="418" r="7" fill="#374151"/>
+<rect x="65" y="453" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="79" y="480" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">W02</text>
+<text x="275" y="480" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">I1</text>
+<text x="825" y="480" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">J30</text>
+<path d="M290,506 L1065,506" stroke="#1268a0" stroke-width="4" fill="none"/>
+<circle cx="290" cy="506" r="7" fill="#1268a0"/>
+<circle cx="1065" cy="506" r="7" fill="#1268a0"/>
+<rect x="65" y="541" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="79" y="568" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">W03</text>
+<text x="275" y="568" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">I5</text>
+<text x="825" y="568" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Right GND rail</text>
+<path d="M290,594 L1065,594" stroke="#374151" stroke-width="4" fill="none"/>
+<circle cx="290" cy="594" r="7" fill="#374151"/>
+<circle cx="1065" cy="594" r="7" fill="#374151"/>
+<rect x="65" y="629" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="79" y="656" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">W04</text>
+<text x="275" y="656" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">I8</text>
+<text x="825" y="656" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">J29</text>
+<path d="M290,682 L1065,682" stroke="#1268a0" stroke-width="4" fill="none"/>
+<circle cx="290" cy="682" r="7" fill="#1268a0"/>
+<circle cx="1065" cy="682" r="7" fill="#1268a0"/>
+<rect x="65" y="717" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="79" y="744" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">W05</text>
+<text x="275" y="744" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">I7</text>
+<text x="825" y="744" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Right GND rail</text>
+<path d="M290,770 L1065,770" stroke="#374151" stroke-width="4" fill="none"/>
+<circle cx="290" cy="770" r="7" fill="#374151"/>
+<circle cx="1065" cy="770" r="7" fill="#374151"/>
+<rect x="65" y="805" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="79" y="832" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">W06</text>
+<text x="275" y="832" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">I16</text>
+<text x="825" y="832" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">J28</text>
+<path d="M290,858 L1065,858" stroke="#1268a0" stroke-width="4" fill="none"/>
+<circle cx="290" cy="858" r="7" fill="#1268a0"/>
+<circle cx="1065" cy="858" r="7" fill="#1268a0"/>
+<rect x="65" y="893" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="79" y="920" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">W07</text>
+<text x="275" y="920" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">B11</text>
+<text x="825" y="920" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Left GND rail</text>
+<path d="M290,946 L1065,946" stroke="#374151" stroke-width="4" fill="none"/>
+<circle cx="290" cy="946" r="7" fill="#374151"/>
+<circle cx="1065" cy="946" r="7" fill="#374151"/>
+<rect x="65" y="981" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="79" y="1008" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">W08</text>
+<text x="275" y="1008" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">I11</text>
+<text x="825" y="1008" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Right GND rail</text>
+<path d="M290,1034 L1065,1034" stroke="#374151" stroke-width="4" fill="none"/>
+<circle cx="290" cy="1034" r="7" fill="#374151"/>
+<circle cx="1065" cy="1034" r="7" fill="#374151"/>
+<rect x="65" y="1069" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="79" y="1096" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">W09</text>
+<text x="275" y="1096" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">B13</text>
+<text x="825" y="1096" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Left GND rail</text>
+<path d="M290,1122 L1065,1122" stroke="#374151" stroke-width="4" fill="none"/>
+<circle cx="290" cy="1122" r="7" fill="#374151"/>
+<circle cx="1065" cy="1122" r="7" fill="#374151"/>
+<rect x="65" y="1157" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="79" y="1184" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">W10</text>
+<text x="275" y="1184" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">I13</text>
+<text x="825" y="1184" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Right GND rail</text>
+<path d="M290,1210 L1065,1210" stroke="#374151" stroke-width="4" fill="none"/>
+<circle cx="290" cy="1210" r="7" fill="#374151"/>
+<circle cx="1065" cy="1210" r="7" fill="#374151"/>
+<rect x="65" y="1245" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="79" y="1272" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">W11</text>
+<text x="275" y="1272" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">B15</text>
+<text x="825" y="1272" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Left GND rail</text>
+<path d="M290,1298 L1065,1298" stroke="#374151" stroke-width="4" fill="none"/>
+<circle cx="290" cy="1298" r="7" fill="#374151"/>
+<circle cx="1065" cy="1298" r="7" fill="#374151"/>
+<rect x="65" y="1333" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="79" y="1360" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">W12</text>
+<text x="275" y="1360" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">I15</text>
+<text x="825" y="1360" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Right GND rail</text>
+<path d="M290,1386 L1065,1386" stroke="#374151" stroke-width="4" fill="none"/>
+<circle cx="290" cy="1386" r="7" fill="#374151"/>
+<circle cx="1065" cy="1386" r="7" fill="#374151"/>
+<rect x="65" y="1421" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="79" y="1448" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">W13</text>
+<text x="275" y="1448" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">B18</text>
+<text x="825" y="1448" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Left GND rail</text>
+<path d="M290,1474 L1065,1474" stroke="#374151" stroke-width="4" fill="none"/>
+<circle cx="290" cy="1474" r="7" fill="#374151"/>
+<circle cx="1065" cy="1474" r="7" fill="#374151"/>
+<rect x="65" y="1509" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="79" y="1536" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">W14</text>
+<text x="275" y="1536" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">I18</text>
+<text x="825" y="1536" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Right GND rail</text>
+<path d="M290,1562 L1065,1562" stroke="#374151" stroke-width="4" fill="none"/>
+<circle cx="290" cy="1562" r="7" fill="#374151"/>
+<circle cx="1065" cy="1562" r="7" fill="#374151"/>
+<rect x="65" y="1597" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="79" y="1624" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">W15</text>
+<text x="275" y="1624" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">B20</text>
+<text x="825" y="1624" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Left GND rail</text>
+<path d="M290,1650 L1065,1650" stroke="#374151" stroke-width="4" fill="none"/>
+<circle cx="290" cy="1650" r="7" fill="#374151"/>
+<circle cx="1065" cy="1650" r="7" fill="#374151"/>
+<rect x="65" y="1685" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="79" y="1712" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">W16</text>
+<text x="275" y="1712" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">I20</text>
+<text x="825" y="1712" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Right GND rail</text>
+<path d="M290,1738 L1065,1738" stroke="#374151" stroke-width="4" fill="none"/>
+<circle cx="290" cy="1738" r="7" fill="#374151"/>
+<circle cx="1065" cy="1738" r="7" fill="#374151"/>
+<rect x="65" y="1773" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="79" y="1800" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">W17</text>
+<text x="275" y="1800" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">B22</text>
+<text x="825" y="1800" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Left GND rail</text>
+<path d="M290,1826 L1065,1826" stroke="#374151" stroke-width="4" fill="none"/>
+<circle cx="290" cy="1826" r="7" fill="#374151"/>
+<circle cx="1065" cy="1826" r="7" fill="#374151"/>
+<rect x="65" y="1861" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="79" y="1888" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">W18</text>
+<text x="275" y="1888" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">I22</text>
+<text x="825" y="1888" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Right GND rail</text>
+<path d="M290,1914 L1065,1914" stroke="#374151" stroke-width="4" fill="none"/>
+<circle cx="290" cy="1914" r="7" fill="#374151"/>
+<circle cx="1065" cy="1914" r="7" fill="#374151"/>
+<rect x="65" y="1949" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="79" y="1976" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">W19</text>
+<text x="275" y="1976" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">C9</text>
+<text x="825" y="1976" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">5V rail</text>
+<path d="M290,2002 L1065,2002" stroke="#c62828" stroke-width="4" fill="none"/>
+<circle cx="290" cy="2002" r="7" fill="#c62828"/>
+<circle cx="1065" cy="2002" r="7" fill="#c62828"/>
+<rect x="65" y="2037" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="79" y="2064" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">W20</text>
+<text x="275" y="2064" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">C23</text>
+<text x="825" y="2064" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">3V3 rail</text>
+<path d="M290,2090 L1065,2090" stroke="#a85b00" stroke-width="4" fill="none"/>
+<circle cx="290" cy="2090" r="7" fill="#a85b00"/>
+<circle cx="1065" cy="2090" r="7" fill="#a85b00"/>
+<rect x="65" y="2125" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="79" y="2152" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">W21</text>
+<text x="275" y="2152" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">A28</text>
+<text x="825" y="2152" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">3V3 rail</text>
+<path d="M290,2178 L1065,2178" stroke="#a85b00" stroke-width="4" fill="none"/>
+<circle cx="290" cy="2178" r="7" fill="#a85b00"/>
+<circle cx="1065" cy="2178" r="7" fill="#a85b00"/>
+<rect x="65" y="2213" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="79" y="2240" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">W22</text>
+<text x="275" y="2240" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">A29</text>
+<text x="825" y="2240" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Left GND rail</text>
+<path d="M290,2266 L1065,2266" stroke="#374151" stroke-width="4" fill="none"/>
+<circle cx="290" cy="2266" r="7" fill="#374151"/>
+<circle cx="1065" cy="2266" r="7" fill="#374151"/>
+<rect x="65" y="2301" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="79" y="2328" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">W23</text>
+<text x="275" y="2328" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">A30</text>
+<text x="825" y="2328" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">5V rail</text>
+<path d="M290,2354 L1065,2354" stroke="#c62828" stroke-width="4" fill="none"/>
+<circle cx="290" cy="2354" r="7" fill="#c62828"/>
+<circle cx="1065" cy="2354" r="7" fill="#c62828"/>
+<rect x="65" y="2389" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="79" y="2416" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">W24</text>
+<text x="275" y="2416" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Left GND rail</text>
+<text x="825" y="2416" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Right GND rail</text>
+<path d="M290,2442 L1065,2442" stroke="#374151" stroke-width="4" fill="none"/>
+<circle cx="290" cy="2442" r="7" fill="#374151"/>
+<circle cx="1065" cy="2442" r="7" fill="#374151"/>
+<text x="65" y="2555" font-family="Arial" font-size="30" fill="#172b43" font-weight="bold">Allowed ground-chain alternative</text>
+<text x="65" y="2605" font-family="Arial" font-size="28" fill="#172b43" font-weight="normal">Replace W01, W03 and W05 with:</text>
+<text x="65" y="2655" font-family="Arial" font-size="32" fill="#172b43" font-weight="bold">I3 → I5 → I7 → either GND rail</text>
+<text x="65" y="2705" font-family="Arial" font-size="27" fill="#a22b24" font-weight="normal">Keep I1, I4 and I6 out of this ground chain.</text>
+<text x="65" y="2805" font-family="Arial" font-size="26" fill="#172b43" font-weight="normal">Rail endpoints: use separate free holes on each</text>
+<text x="65" y="2845" font-family="Arial" font-size="26" fill="#172b43" font-weight="normal">verified continuous rail. Label your chosen pads.</text>
+<text x="65" y="2925" font-family="Arial" font-size="26" fill="#172b43" font-weight="normal">All wire crossings are insulated; only endpoints</text>
+<text x="65" y="2965" font-family="Arial" font-size="26" fill="#172b43" font-weight="normal">are connected. This view does not add copper cuts.</text>
+<text x="65" y="3065" font-family="Arial" font-size="28" fill="#a22b24" font-weight="bold">Do NOT replace a resistor path with plain wire.</text>
+<rect x="1295" y="365" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="1309" y="392" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">R1</text>
+<text x="1505" y="392" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">B2</text>
+<text x="2055" y="392" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">5V rail</text>
+<path d="M1520,418 L2295,418" stroke="#7b5597" stroke-width="4" fill="none"/>
+<circle cx="1520" cy="418" r="7" fill="#7b5597"/>
+<circle cx="2295" cy="418" r="7" fill="#7b5597"/>
+<rect x="1750" y="402" width="240" height="33" rx="7" fill="#FFD400"/>
+<text x="1762" y="426" font-family="Arial" font-size="21" fill="#172b43" font-weight="bold">680Ω</text>
+<rect x="1295" y="453" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="1309" y="480" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">R2</text>
+<text x="1505" y="480" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">I2</text>
+<text x="2055" y="480" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">3V3 rail</text>
+<path d="M1520,506 L2295,506" stroke="#7b5597" stroke-width="4" fill="none"/>
+<circle cx="1520" cy="506" r="7" fill="#7b5597"/>
+<circle cx="2295" cy="506" r="7" fill="#7b5597"/>
+<rect x="1750" y="490" width="240" height="33" rx="7" fill="#FFD400"/>
+<text x="1762" y="514" font-family="Arial" font-size="21" fill="#172b43" font-weight="bold">10kΩ</text>
+<rect x="1295" y="541" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="1309" y="568" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">R3</text>
+<text x="1505" y="568" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">G2</text>
+<text x="2055" y="568" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">G1</text>
+<path d="M1520,594 L2295,594" stroke="#7b5597" stroke-width="4" fill="none"/>
+<circle cx="1520" cy="594" r="7" fill="#7b5597"/>
+<circle cx="2295" cy="594" r="7" fill="#7b5597"/>
+<rect x="1750" y="578" width="240" height="33" rx="7" fill="#FFD400"/>
+<text x="1762" y="602" font-family="Arial" font-size="21" fill="#172b43" font-weight="bold">1kΩ</text>
+<rect x="1295" y="629" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="1309" y="656" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">D1</text>
+<text x="1505" y="656" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">C2 (stripe)</text>
+<text x="2055" y="656" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">C3</text>
+<path d="M1520,682 L2295,682" stroke="#7b5597" stroke-width="4" fill="none"/>
+<circle cx="1520" cy="682" r="7" fill="#7b5597"/>
+<circle cx="2295" cy="682" r="7" fill="#7b5597"/>
+<rect x="1750" y="666" width="240" height="33" rx="7" fill="#FF7300"/>
+<text x="1762" y="690" font-family="Arial" font-size="21" fill="#172b43" font-weight="bold">1N4148</text>
+<rect x="1295" y="717" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="1309" y="744" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">C1</text>
+<text x="1505" y="744" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">J1</text>
+<text x="2055" y="744" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Right GND rail</text>
+<path d="M1520,770 L2295,770" stroke="#7b5597" stroke-width="4" fill="none"/>
+<circle cx="1520" cy="770" r="7" fill="#7b5597"/>
+<circle cx="2295" cy="770" r="7" fill="#7b5597"/>
+<rect x="1750" y="754" width="240" height="33" rx="7" fill="#00D9E8"/>
+<text x="1762" y="778" font-family="Arial" font-size="21" fill="#172b43" font-weight="bold">100nF</text>
+<rect x="1295" y="805" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="1309" y="832" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">R4</text>
+<text x="1505" y="832" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">B4</text>
+<text x="2055" y="832" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">5V rail</text>
+<path d="M1520,858 L2295,858" stroke="#7b5597" stroke-width="4" fill="none"/>
+<circle cx="1520" cy="858" r="7" fill="#7b5597"/>
+<circle cx="2295" cy="858" r="7" fill="#7b5597"/>
+<rect x="1750" y="842" width="240" height="33" rx="7" fill="#FFD400"/>
+<text x="1762" y="866" font-family="Arial" font-size="21" fill="#172b43" font-weight="bold">680Ω</text>
+<rect x="1295" y="893" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="1309" y="920" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">R5</text>
+<text x="1505" y="920" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">I4</text>
+<text x="2055" y="920" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">3V3 rail</text>
+<path d="M1520,946 L2295,946" stroke="#7b5597" stroke-width="4" fill="none"/>
+<circle cx="1520" cy="946" r="7" fill="#7b5597"/>
+<circle cx="2295" cy="946" r="7" fill="#7b5597"/>
+<rect x="1750" y="930" width="240" height="33" rx="7" fill="#FFD400"/>
+<text x="1762" y="954" font-family="Arial" font-size="21" fill="#172b43" font-weight="bold">10kΩ</text>
+<rect x="1295" y="981" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="1309" y="1008" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">R6</text>
+<text x="1505" y="1008" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">G4</text>
+<text x="2055" y="1008" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">G8</text>
+<path d="M1520,1034 L2295,1034" stroke="#7b5597" stroke-width="4" fill="none"/>
+<circle cx="1520" cy="1034" r="7" fill="#7b5597"/>
+<circle cx="2295" cy="1034" r="7" fill="#7b5597"/>
+<rect x="1750" y="1018" width="240" height="33" rx="7" fill="#FFD400"/>
+<text x="1762" y="1042" font-family="Arial" font-size="21" fill="#172b43" font-weight="bold">1kΩ</text>
+<rect x="1295" y="1069" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="1309" y="1096" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">D2</text>
+<text x="1505" y="1096" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">C4 (stripe)</text>
+<text x="2055" y="1096" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">C5</text>
+<path d="M1520,1122 L2295,1122" stroke="#7b5597" stroke-width="4" fill="none"/>
+<circle cx="1520" cy="1122" r="7" fill="#7b5597"/>
+<circle cx="2295" cy="1122" r="7" fill="#7b5597"/>
+<rect x="1750" y="1106" width="240" height="33" rx="7" fill="#FF7300"/>
+<text x="1762" y="1130" font-family="Arial" font-size="21" fill="#172b43" font-weight="bold">1N4148</text>
+<rect x="1295" y="1157" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="1309" y="1184" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">C2</text>
+<text x="1505" y="1184" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">J8</text>
+<text x="2055" y="1184" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Right GND rail</text>
+<path d="M1520,1210 L2295,1210" stroke="#7b5597" stroke-width="4" fill="none"/>
+<circle cx="1520" cy="1210" r="7" fill="#7b5597"/>
+<circle cx="2295" cy="1210" r="7" fill="#7b5597"/>
+<rect x="1750" y="1194" width="240" height="33" rx="7" fill="#00D9E8"/>
+<text x="1762" y="1218" font-family="Arial" font-size="21" fill="#172b43" font-weight="bold">100nF</text>
+<rect x="1295" y="1245" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="1309" y="1272" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">R7</text>
+<text x="1505" y="1272" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">B6</text>
+<text x="2055" y="1272" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">5V rail</text>
+<path d="M1520,1298 L2295,1298" stroke="#7b5597" stroke-width="4" fill="none"/>
+<circle cx="1520" cy="1298" r="7" fill="#7b5597"/>
+<circle cx="2295" cy="1298" r="7" fill="#7b5597"/>
+<rect x="1750" y="1282" width="240" height="33" rx="7" fill="#FFD400"/>
+<text x="1762" y="1306" font-family="Arial" font-size="21" fill="#172b43" font-weight="bold">680Ω</text>
+<rect x="1295" y="1333" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="1309" y="1360" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">R8</text>
+<text x="1505" y="1360" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">I6</text>
+<text x="2055" y="1360" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">3V3 rail</text>
+<path d="M1520,1386 L2295,1386" stroke="#7b5597" stroke-width="4" fill="none"/>
+<circle cx="1520" cy="1386" r="7" fill="#7b5597"/>
+<circle cx="2295" cy="1386" r="7" fill="#7b5597"/>
+<rect x="1750" y="1370" width="240" height="33" rx="7" fill="#FFD400"/>
+<text x="1762" y="1394" font-family="Arial" font-size="21" fill="#172b43" font-weight="bold">10kΩ</text>
+<rect x="1295" y="1421" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="1309" y="1448" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">R9</text>
+<text x="1505" y="1448" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">G6</text>
+<text x="2055" y="1448" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">G16</text>
+<path d="M1520,1474 L2295,1474" stroke="#7b5597" stroke-width="4" fill="none"/>
+<circle cx="1520" cy="1474" r="7" fill="#7b5597"/>
+<circle cx="2295" cy="1474" r="7" fill="#7b5597"/>
+<rect x="1750" y="1458" width="240" height="33" rx="7" fill="#FFD400"/>
+<text x="1762" y="1482" font-family="Arial" font-size="21" fill="#172b43" font-weight="bold">1kΩ</text>
+<rect x="1295" y="1509" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="1309" y="1536" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">D3</text>
+<text x="1505" y="1536" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">C6 (stripe)</text>
+<text x="2055" y="1536" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">C7</text>
+<path d="M1520,1562 L2295,1562" stroke="#7b5597" stroke-width="4" fill="none"/>
+<circle cx="1520" cy="1562" r="7" fill="#7b5597"/>
+<circle cx="2295" cy="1562" r="7" fill="#7b5597"/>
+<rect x="1750" y="1546" width="240" height="33" rx="7" fill="#FF7300"/>
+<text x="1762" y="1570" font-family="Arial" font-size="21" fill="#172b43" font-weight="bold">1N4148</text>
+<rect x="1295" y="1597" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="1309" y="1624" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">C3</text>
+<text x="1505" y="1624" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">J16</text>
+<text x="2055" y="1624" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Right GND rail</text>
+<path d="M1520,1650 L2295,1650" stroke="#7b5597" stroke-width="4" fill="none"/>
+<circle cx="1520" cy="1650" r="7" fill="#7b5597"/>
+<circle cx="2295" cy="1650" r="7" fill="#7b5597"/>
+<rect x="1750" y="1634" width="240" height="33" rx="7" fill="#00D9E8"/>
+<text x="1762" y="1658" font-family="Arial" font-size="21" fill="#172b43" font-weight="bold">100nF</text>
+<rect x="1295" y="1685" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="1309" y="1712" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">R10</text>
+<text x="1505" y="1712" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">B10</text>
+<text x="2055" y="1712" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">J27</text>
+<path d="M1520,1738 L2295,1738" stroke="#7b5597" stroke-width="4" fill="none"/>
+<circle cx="1520" cy="1738" r="7" fill="#7b5597"/>
+<circle cx="2295" cy="1738" r="7" fill="#7b5597"/>
+<rect x="1750" y="1722" width="240" height="33" rx="7" fill="#FFD400"/>
+<text x="1762" y="1746" font-family="Arial" font-size="21" fill="#172b43" font-weight="bold">330Ω</text>
+<rect x="1295" y="1773" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="1309" y="1800" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">R11</text>
+<text x="1505" y="1800" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">C10</text>
+<text x="2055" y="1800" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">C11</text>
+<path d="M1520,1826 L2295,1826" stroke="#7b5597" stroke-width="4" fill="none"/>
+<circle cx="1520" cy="1826" r="7" fill="#7b5597"/>
+<circle cx="2295" cy="1826" r="7" fill="#7b5597"/>
+<rect x="1750" y="1810" width="240" height="33" rx="7" fill="#FFD400"/>
+<text x="1762" y="1834" font-family="Arial" font-size="21" fill="#172b43" font-weight="bold">47kΩ</text>
+<rect x="1295" y="1861" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="1309" y="1888" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">R12</text>
+<text x="1505" y="1888" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">B12</text>
+<text x="2055" y="1888" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">J26</text>
+<path d="M1520,1914 L2295,1914" stroke="#7b5597" stroke-width="4" fill="none"/>
+<circle cx="1520" cy="1914" r="7" fill="#7b5597"/>
+<circle cx="2295" cy="1914" r="7" fill="#7b5597"/>
+<rect x="1750" y="1898" width="240" height="33" rx="7" fill="#FFD400"/>
+<text x="1762" y="1922" font-family="Arial" font-size="21" fill="#172b43" font-weight="bold">330Ω</text>
+<rect x="1295" y="1949" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="1309" y="1976" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">R13</text>
+<text x="1505" y="1976" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">C12</text>
+<text x="2055" y="1976" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">C13</text>
+<path d="M1520,2002 L2295,2002" stroke="#7b5597" stroke-width="4" fill="none"/>
+<circle cx="1520" cy="2002" r="7" fill="#7b5597"/>
+<circle cx="2295" cy="2002" r="7" fill="#7b5597"/>
+<rect x="1750" y="1986" width="240" height="33" rx="7" fill="#FFD400"/>
+<text x="1762" y="2010" font-family="Arial" font-size="21" fill="#172b43" font-weight="bold">47kΩ</text>
+<rect x="1295" y="2037" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="1309" y="2064" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">R14</text>
+<text x="1505" y="2064" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">B14</text>
+<text x="2055" y="2064" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">J25</text>
+<path d="M1520,2090 L2295,2090" stroke="#7b5597" stroke-width="4" fill="none"/>
+<circle cx="1520" cy="2090" r="7" fill="#7b5597"/>
+<circle cx="2295" cy="2090" r="7" fill="#7b5597"/>
+<rect x="1750" y="2074" width="240" height="33" rx="7" fill="#FFD400"/>
+<text x="1762" y="2098" font-family="Arial" font-size="21" fill="#172b43" font-weight="bold">330Ω</text>
+<rect x="1295" y="2125" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="1309" y="2152" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">R15</text>
+<text x="1505" y="2152" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">C14</text>
+<text x="2055" y="2152" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">C15</text>
+<path d="M1520,2178 L2295,2178" stroke="#7b5597" stroke-width="4" fill="none"/>
+<circle cx="1520" cy="2178" r="7" fill="#7b5597"/>
+<circle cx="2295" cy="2178" r="7" fill="#7b5597"/>
+<rect x="1750" y="2162" width="240" height="33" rx="7" fill="#FFD400"/>
+<text x="1762" y="2186" font-family="Arial" font-size="21" fill="#172b43" font-weight="bold">47kΩ</text>
+<rect x="1295" y="2213" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="1309" y="2240" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">R16</text>
+<text x="1505" y="2240" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">B17</text>
+<text x="2055" y="2240" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">A27</text>
+<path d="M1520,2266 L2295,2266" stroke="#7b5597" stroke-width="4" fill="none"/>
+<circle cx="1520" cy="2266" r="7" fill="#7b5597"/>
+<circle cx="2295" cy="2266" r="7" fill="#7b5597"/>
+<rect x="1750" y="2250" width="240" height="33" rx="7" fill="#FFD400"/>
+<text x="1762" y="2274" font-family="Arial" font-size="21" fill="#172b43" font-weight="bold">330Ω</text>
+<rect x="1295" y="2301" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="1309" y="2328" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">R17</text>
+<text x="1505" y="2328" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">C17</text>
+<text x="2055" y="2328" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">C18</text>
+<path d="M1520,2354 L2295,2354" stroke="#7b5597" stroke-width="4" fill="none"/>
+<circle cx="1520" cy="2354" r="7" fill="#7b5597"/>
+<circle cx="2295" cy="2354" r="7" fill="#7b5597"/>
+<rect x="1750" y="2338" width="240" height="33" rx="7" fill="#FFD400"/>
+<text x="1762" y="2362" font-family="Arial" font-size="21" fill="#172b43" font-weight="bold">47kΩ</text>
+<rect x="1295" y="2389" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="1309" y="2416" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">R18</text>
+<text x="1505" y="2416" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">B19</text>
+<text x="2055" y="2416" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">A24</text>
+<path d="M1520,2442 L2295,2442" stroke="#7b5597" stroke-width="4" fill="none"/>
+<circle cx="1520" cy="2442" r="7" fill="#7b5597"/>
+<circle cx="2295" cy="2442" r="7" fill="#7b5597"/>
+<rect x="1750" y="2426" width="240" height="33" rx="7" fill="#FFD400"/>
+<text x="1762" y="2450" font-family="Arial" font-size="21" fill="#172b43" font-weight="bold">330Ω</text>
+<rect x="1295" y="2477" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="1309" y="2504" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">R19</text>
+<text x="1505" y="2504" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">C19</text>
+<text x="2055" y="2504" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">C20</text>
+<path d="M1520,2530 L2295,2530" stroke="#7b5597" stroke-width="4" fill="none"/>
+<circle cx="1520" cy="2530" r="7" fill="#7b5597"/>
+<circle cx="2295" cy="2530" r="7" fill="#7b5597"/>
+<rect x="1750" y="2514" width="240" height="33" rx="7" fill="#FFD400"/>
+<text x="1762" y="2538" font-family="Arial" font-size="21" fill="#172b43" font-weight="bold">47kΩ</text>
+<rect x="1295" y="2565" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="1309" y="2592" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">R20</text>
+<text x="1505" y="2592" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">B21</text>
+<text x="2055" y="2592" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">A25</text>
+<path d="M1520,2618 L2295,2618" stroke="#7b5597" stroke-width="4" fill="none"/>
+<circle cx="1520" cy="2618" r="7" fill="#7b5597"/>
+<circle cx="2295" cy="2618" r="7" fill="#7b5597"/>
+<rect x="1750" y="2602" width="240" height="33" rx="7" fill="#FFD400"/>
+<text x="1762" y="2626" font-family="Arial" font-size="21" fill="#172b43" font-weight="bold">330Ω</text>
+<rect x="1295" y="2653" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="1309" y="2680" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">R21</text>
+<text x="1505" y="2680" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">C21</text>
+<text x="2055" y="2680" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">C22</text>
+<path d="M1520,2706 L2295,2706" stroke="#7b5597" stroke-width="4" fill="none"/>
+<circle cx="1520" cy="2706" r="7" fill="#7b5597"/>
+<circle cx="2295" cy="2706" r="7" fill="#7b5597"/>
+<rect x="1750" y="2690" width="240" height="33" rx="7" fill="#FFD400"/>
+<text x="1762" y="2714" font-family="Arial" font-size="21" fill="#172b43" font-weight="bold">47kΩ</text>
+<rect x="1295" y="2741" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="1309" y="2768" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">R22</text>
+<text x="1505" y="2768" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">I17</text>
+<text x="2055" y="2768" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">5V rail</text>
+<path d="M1520,2794 L2295,2794" stroke="#7b5597" stroke-width="4" fill="none"/>
+<circle cx="1520" cy="2794" r="7" fill="#7b5597"/>
+<circle cx="2295" cy="2794" r="7" fill="#7b5597"/>
+<rect x="1750" y="2778" width="240" height="33" rx="7" fill="#FFD400"/>
+<text x="1762" y="2802" font-family="Arial" font-size="21" fill="#172b43" font-weight="bold">10kΩ</text>
+<rect x="1295" y="2829" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="1309" y="2856" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">R23</text>
+<text x="1505" y="2856" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">I19</text>
+<text x="2055" y="2856" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">5V rail</text>
+<path d="M1520,2882 L2295,2882" stroke="#7b5597" stroke-width="4" fill="none"/>
+<circle cx="1520" cy="2882" r="7" fill="#7b5597"/>
+<circle cx="2295" cy="2882" r="7" fill="#7b5597"/>
+<rect x="1750" y="2866" width="240" height="33" rx="7" fill="#FFD400"/>
+<text x="1762" y="2890" font-family="Arial" font-size="21" fill="#172b43" font-weight="bold">10kΩ</text>
+<rect x="1295" y="2917" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="1309" y="2944" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">R24</text>
+<text x="1505" y="2944" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">I21</text>
+<text x="2055" y="2944" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">5V rail</text>
+<path d="M1520,2970 L2295,2970" stroke="#7b5597" stroke-width="4" fill="none"/>
+<circle cx="1520" cy="2970" r="7" fill="#7b5597"/>
+<circle cx="2295" cy="2970" r="7" fill="#7b5597"/>
+<rect x="1750" y="2954" width="240" height="33" rx="7" fill="#FFD400"/>
+<text x="1762" y="2978" font-family="Arial" font-size="21" fill="#172b43" font-weight="bold">10kΩ</text>
+<rect x="1295" y="3005" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="1309" y="3032" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">C4</text>
+<text x="1505" y="3032" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">A9 (+)</text>
+<text x="2055" y="3032" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Left GND rail (−)</text>
+<path d="M1520,3058 L2295,3058" stroke="#7b5597" stroke-width="4" fill="none"/>
+<circle cx="1520" cy="3058" r="7" fill="#7b5597"/>
+<circle cx="2295" cy="3058" r="7" fill="#7b5597"/>
+<rect x="1750" y="3042" width="240" height="33" rx="7" fill="#F38BD5"/>
+<text x="1762" y="3066" font-family="Arial" font-size="21" fill="#172b43" font-weight="bold">100uF</text>
+<rect x="1295" y="3093" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="1309" y="3120" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">C5</text>
+<text x="1505" y="3120" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">B9</text>
+<text x="2055" y="3120" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Left GND rail</text>
+<path d="M1520,3146 L2295,3146" stroke="#7b5597" stroke-width="4" fill="none"/>
+<circle cx="1520" cy="3146" r="7" fill="#7b5597"/>
+<circle cx="2295" cy="3146" r="7" fill="#7b5597"/>
+<rect x="1750" y="3130" width="240" height="33" rx="7" fill="#00D9E8"/>
+<text x="1762" y="3154" font-family="Arial" font-size="21" fill="#172b43" font-weight="bold">100nF</text>
+<rect x="1295" y="3181" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="1309" y="3208" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">C6</text>
+<text x="1505" y="3208" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">A23 (+)</text>
+<text x="2055" y="3208" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Left GND rail (−)</text>
+<path d="M1520,3234 L2295,3234" stroke="#7b5597" stroke-width="4" fill="none"/>
+<circle cx="1520" cy="3234" r="7" fill="#7b5597"/>
+<circle cx="2295" cy="3234" r="7" fill="#7b5597"/>
+<rect x="1750" y="3218" width="240" height="33" rx="7" fill="#F38BD5"/>
+<text x="1762" y="3242" font-family="Arial" font-size="21" fill="#172b43" font-weight="bold">10uF</text>
+<rect x="1295" y="3269" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="1309" y="3296" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">C7</text>
+<text x="1505" y="3296" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">B23</text>
+<text x="2055" y="3296" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Left GND rail</text>
+<path d="M1520,3322 L2295,3322" stroke="#7b5597" stroke-width="4" fill="none"/>
+<circle cx="1520" cy="3322" r="7" fill="#7b5597"/>
+<circle cx="2295" cy="3322" r="7" fill="#7b5597"/>
+<rect x="1750" y="3306" width="240" height="33" rx="7" fill="#00D9E8"/>
+<text x="1762" y="3330" font-family="Arial" font-size="21" fill="#172b43" font-weight="bold">100nF</text>
+<text x="1295" y="3410" font-family="Arial" font-size="25" fill="#a22b24" font-weight="bold">Each line contains the named component—not a short.</text>
+<text x="1295" y="3450" font-family="Arial" font-size="25" fill="#172b43" font-weight="normal">Sleeve free leads/extensions; capacitor polarity as shown.</text>
+<rect x="2525" y="365" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="2539" y="392" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">E01</text>
+<text x="2735" y="392" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Supply +5V</text>
+<text x="3285" y="392" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">5V rail</text>
+<path d="M2750,418 L3525,418" stroke="#c62828" stroke-width="4" fill="none"/>
+<circle cx="2750" cy="418" r="7" fill="#c62828"/>
+<circle cx="3525" cy="418" r="7" fill="#c62828"/>
+<rect x="2525" y="453" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="2539" y="480" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">E02</text>
+<text x="2735" y="480" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Supply GND</text>
+<text x="3285" y="480" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Left GND rail</text>
+<path d="M2750,506 L3525,506" stroke="#374151" stroke-width="4" fill="none"/>
+<circle cx="2750" cy="506" r="7" fill="#374151"/>
+<circle cx="3525" cy="506" r="7" fill="#374151"/>
+<rect x="2525" y="541" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="2539" y="568" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">E03</text>
+<text x="2735" y="568" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">5V rail</text>
+<text x="3285" y="568" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Power LED+</text>
+<path d="M2750,594 L3525,594" stroke="#c62828" stroke-width="4" fill="none"/>
+<circle cx="2750" cy="594" r="7" fill="#c62828"/>
+<circle cx="3525" cy="594" r="7" fill="#c62828"/>
+<rect x="2525" y="629" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="2539" y="656" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">E04</text>
+<text x="2735" y="656" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">5V rail</text>
+<text x="3285" y="656" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Brew LED+</text>
+<path d="M2750,682 L3525,682" stroke="#c62828" stroke-width="4" fill="none"/>
+<circle cx="2750" cy="682" r="7" fill="#c62828"/>
+<circle cx="3525" cy="682" r="7" fill="#c62828"/>
+<rect x="2525" y="717" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="2539" y="744" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">E05</text>
+<text x="2735" y="744" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">5V rail</text>
+<text x="3285" y="744" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Steam LED+</text>
+<path d="M2750,770 L3525,770" stroke="#c62828" stroke-width="4" fill="none"/>
+<circle cx="2750" cy="770" r="7" fill="#c62828"/>
+<circle cx="3525" cy="770" r="7" fill="#c62828"/>
+<rect x="2525" y="805" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="2539" y="832" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">E06</text>
+<text x="2735" y="832" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Power LED−</text>
+<text x="3285" y="832" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">TB2 / J10</text>
+<path d="M2750,858 L3525,858" stroke="#15804f" stroke-width="4" fill="none"/>
+<circle cx="2750" cy="858" r="7" fill="#15804f"/>
+<circle cx="3525" cy="858" r="7" fill="#15804f"/>
+<rect x="2525" y="893" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="2539" y="920" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">E07</text>
+<text x="2735" y="920" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Brew LED−</text>
+<text x="3285" y="920" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">TB2 / J12</text>
+<path d="M2750,946 L3525,946" stroke="#15804f" stroke-width="4" fill="none"/>
+<circle cx="2750" cy="946" r="7" fill="#15804f"/>
+<circle cx="3525" cy="946" r="7" fill="#15804f"/>
+<rect x="2525" y="981" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="2539" y="1008" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">E08</text>
+<text x="2735" y="1008" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Steam LED−</text>
+<text x="3285" y="1008" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">TB2 / J14</text>
+<path d="M2750,1034 L3525,1034" stroke="#15804f" stroke-width="4" fill="none"/>
+<circle cx="2750" cy="1034" r="7" fill="#15804f"/>
+<circle cx="3525" cy="1034" r="7" fill="#15804f"/>
+<rect x="2525" y="1069" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="2539" y="1096" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">E09</text>
+<text x="2735" y="1096" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Power NO</text>
+<text x="3285" y="1096" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">TB1 / A3</text>
+<path d="M2750,1122 L3525,1122" stroke="#1268a0" stroke-width="4" fill="none"/>
+<circle cx="2750" cy="1122" r="7" fill="#1268a0"/>
+<circle cx="3525" cy="1122" r="7" fill="#1268a0"/>
+<rect x="2525" y="1157" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="2539" y="1184" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">E10</text>
+<text x="2735" y="1184" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Brew NO</text>
+<text x="3285" y="1184" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">TB1 / A5</text>
+<path d="M2750,1210 L3525,1210" stroke="#1268a0" stroke-width="4" fill="none"/>
+<circle cx="2750" cy="1210" r="7" fill="#1268a0"/>
+<circle cx="3525" cy="1210" r="7" fill="#1268a0"/>
+<rect x="2525" y="1245" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="2539" y="1272" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">E11</text>
+<text x="2735" y="1272" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Steam NO</text>
+<text x="3285" y="1272" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">TB1 / A7</text>
+<path d="M2750,1298 L3525,1298" stroke="#1268a0" stroke-width="4" fill="none"/>
+<circle cx="2750" cy="1298" r="7" fill="#1268a0"/>
+<circle cx="3525" cy="1298" r="7" fill="#1268a0"/>
+<rect x="2525" y="1333" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="2539" y="1360" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">E12</text>
+<text x="2735" y="1360" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Power switch GND</text>
+<text x="3285" y="1360" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Left GND rail</text>
+<path d="M2750,1386 L3525,1386" stroke="#374151" stroke-width="4" fill="none"/>
+<circle cx="2750" cy="1386" r="7" fill="#374151"/>
+<circle cx="3525" cy="1386" r="7" fill="#374151"/>
+<rect x="2525" y="1421" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="2539" y="1448" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">E13</text>
+<text x="2735" y="1448" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Brew switch GND</text>
+<text x="3285" y="1448" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Left GND rail</text>
+<path d="M2750,1474 L3525,1474" stroke="#374151" stroke-width="4" fill="none"/>
+<circle cx="2750" cy="1474" r="7" fill="#374151"/>
+<circle cx="3525" cy="1474" r="7" fill="#374151"/>
+<rect x="2525" y="1509" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="2539" y="1536" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">E14</text>
+<text x="2735" y="1536" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Steam switch GND</text>
+<text x="3285" y="1536" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Left GND rail</text>
+<path d="M2750,1562 L3525,1562" stroke="#374151" stroke-width="4" fill="none"/>
+<circle cx="2750" cy="1562" r="7" fill="#374151"/>
+<circle cx="3525" cy="1562" r="7" fill="#374151"/>
+<rect x="2525" y="1597" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="2539" y="1624" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">E15</text>
+<text x="2735" y="1624" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">TB3 / J17</text>
+<text x="3285" y="1624" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Relay IN1</text>
+<path d="M2750,1650 L3525,1650" stroke="#1268a0" stroke-width="4" fill="none"/>
+<circle cx="2750" cy="1650" r="7" fill="#1268a0"/>
+<circle cx="3525" cy="1650" r="7" fill="#1268a0"/>
+<rect x="2525" y="1685" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="2539" y="1712" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">E16</text>
+<text x="2735" y="1712" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">TB3 / J17</text>
+<text x="3285" y="1712" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Relay IN4</text>
+<path d="M2750,1738 L3525,1738" stroke="#1268a0" stroke-width="4" fill="none"/>
+<circle cx="2750" cy="1738" r="7" fill="#1268a0"/>
+<circle cx="3525" cy="1738" r="7" fill="#1268a0"/>
+<rect x="2525" y="1773" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="2539" y="1800" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">E17</text>
+<text x="2735" y="1800" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">TB3 / J19</text>
+<text x="3285" y="1800" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Relay IN2</text>
+<path d="M2750,1826 L3525,1826" stroke="#1268a0" stroke-width="4" fill="none"/>
+<circle cx="2750" cy="1826" r="7" fill="#1268a0"/>
+<circle cx="3525" cy="1826" r="7" fill="#1268a0"/>
+<rect x="2525" y="1861" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="2539" y="1888" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">E18</text>
+<text x="2735" y="1888" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">TB3 / J21</text>
+<text x="3285" y="1888" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Relay IN3</text>
+<path d="M2750,1914 L3525,1914" stroke="#1268a0" stroke-width="4" fill="none"/>
+<circle cx="2750" cy="1914" r="7" fill="#1268a0"/>
+<circle cx="3525" cy="1914" r="7" fill="#1268a0"/>
+<rect x="2525" y="1949" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="2539" y="1976" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">E19</text>
+<text x="2735" y="1976" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">5V rail</text>
+<text x="3285" y="1976" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Relay supply 5V</text>
+<path d="M2750,2002 L3525,2002" stroke="#c62828" stroke-width="4" fill="none"/>
+<circle cx="2750" cy="2002" r="7" fill="#c62828"/>
+<circle cx="3525" cy="2002" r="7" fill="#c62828"/>
+<rect x="2525" y="2037" width="1160" height="80" rx="7" fill="#f4f6f8"/>
+<text x="2539" y="2064" font-family="Arial" font-size="23" fill="#172b43" font-weight="bold">E20</text>
+<text x="2735" y="2064" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Right GND rail</text>
+<text x="3285" y="2064" font-family="Arial" font-size="23" fill="#172b43" font-weight="normal">Relay GND</text>
+<path d="M2750,2090 L3525,2090" stroke="#374151" stroke-width="4" fill="none"/>
+<circle cx="2750" cy="2090" r="7" fill="#374151"/>
+<circle cx="3525" cy="2090" r="7" fill="#374151"/>
+<text x="2525" y="2225" font-family="Arial" font-size="32" fill="#172b43" font-weight="bold">LED wiring — important</text>
+<text x="2525" y="2280" font-family="Arial" font-size="25" fill="#172b43" font-weight="normal">All three LED+ wires connect directly to the 5V rail.</text>
+<text x="2525" y="2325" font-family="Arial" font-size="25" fill="#172b43" font-weight="normal">Power LED− → J10; Brew LED− → J12; Steam LED− → J14.</text>
+<text x="2525" y="2370" font-family="Arial" font-size="25" fill="#172b43" font-weight="normal">Do not tie LED− to switch GND. Do not apply 5V to J10.</text>
+<text x="2525" y="2415" font-family="Arial" font-size="25" fill="#172b43" font-weight="normal">Switch common / GND stays on the GND rail.</text>
+<text x="2525" y="2535" font-family="Arial" font-size="32" fill="#172b43" font-weight="bold">Relay wiring — important</text>
+<text x="2525" y="2590" font-family="Arial" font-size="25" fill="#172b43" font-weight="normal">J17 branches to BOTH IN1 and IN4.</text>
+<text x="2525" y="2635" font-family="Arial" font-size="25" fill="#172b43" font-weight="normal">Use an external splice if two wires do not clamp securely.</text>
+<text x="2525" y="2680" font-family="Arial" font-size="25" fill="#172b43" font-weight="normal">All four relay selectors: LOW trigger.</text>
+<text x="2525" y="2725" font-family="Arial" font-size="25" fill="#172b43" font-weight="normal">R22 / R23 / R24 pull relay inputs UP to 5V.</text>
+<text x="2525" y="2770" font-family="Arial" font-size="25" fill="#172b43" font-weight="normal">Remove old direct-GPIO IN-to-GND pull-downs.</text>
+<text x="2525" y="2815" font-family="Arial" font-size="25" fill="#172b43" font-weight="normal">Never connect relay collectors directly to ESP32 pins.</text>
+<text x="2525" y="2940" font-family="Arial" font-size="30" fill="#172b43" font-weight="bold">Firmware 4.0 • new optocoupler board only</text>
+<text x="2525" y="2995" font-family="Arial" font-size="27" fill="#172b43" font-weight="normal">Power/light: D10 / GPIO18 → U7</text>
+<text x="2525" y="3038" font-family="Arial" font-size="27" fill="#172b43" font-weight="normal">Brew: D7 / GPIO17 → U8</text>
+<text x="2525" y="3081" font-family="Arial" font-size="27" fill="#172b43" font-weight="normal">Steam: D8 / GPIO19 → U9</text>
+<text x="2525" y="3124" font-family="Arial" font-size="27" fill="#172b43" font-weight="normal">LEDs: D3/D4/D5 → U4/U5/U6</text>
+<text x="2525" y="3167" font-family="Arial" font-size="27" fill="#172b43" font-weight="normal">Buttons: D0/D1/D2 ← U1/U2/U3</text>
+<text x="65" y="3570" font-family="Arial" font-size="28" fill="#172b43" font-weight="bold">No mains/load-contact wiring shown. Dry-fit, verify nets, then bench-test with relay COM/NO/NC load wires disconnected.</text>
+<g transform="translate(1455,389) scale(0.8333333333333334)" stroke="#000" stroke-width="2.4" fill="none"><rect x="-16" y="-16" width="32" height="32" rx="3" fill="#FFD400"/><path d="M-12,0 L-8,0 -5,-7 0,7 5,-7 8,0 12,0"/></g><g transform="translate(1455,477) scale(0.8333333333333334)" stroke="#000" stroke-width="2.4" fill="none"><rect x="-16" y="-16" width="32" height="32" rx="3" fill="#FFD400"/><path d="M-12,0 L-8,0 -5,-7 0,7 5,-7 8,0 12,0"/></g><g transform="translate(1455,565) scale(0.8333333333333334)" stroke="#000" stroke-width="2.4" fill="none"><rect x="-16" y="-16" width="32" height="32" rx="3" fill="#FFD400"/><path d="M-12,0 L-8,0 -5,-7 0,7 5,-7 8,0 12,0"/></g><g transform="translate(1455,653) scale(0.8333333333333334)" stroke="#000" stroke-width="2.4" fill="none"><rect x="-16" y="-16" width="32" height="32" rx="3" fill="#FF7300"/><path d="M-12,0 H-7 M-7,-9 L7,0 -7,9 Z M7,-10 V10 M7,0 H12"/></g><g transform="translate(1455,741) scale(0.8333333333333334)" stroke="#000" stroke-width="2.4" fill="none"><rect x="-16" y="-16" width="32" height="32" rx="3" fill="#00D9E8"/><path d="M-12,0 H-4 M-4,-10 V10 M4,-10 V10 M4,0 H12"/></g><g transform="translate(1455,829) scale(0.8333333333333334)" stroke="#000" stroke-width="2.4" fill="none"><rect x="-16" y="-16" width="32" height="32" rx="3" fill="#FFD400"/><path d="M-12,0 L-8,0 -5,-7 0,7 5,-7 8,0 12,0"/></g><g transform="translate(1455,917) scale(0.8333333333333334)" stroke="#000" stroke-width="2.4" fill="none"><rect x="-16" y="-16" width="32" height="32" rx="3" fill="#FFD400"/><path d="M-12,0 L-8,0 -5,-7 0,7 5,-7 8,0 12,0"/></g><g transform="translate(1455,1005) scale(0.8333333333333334)" stroke="#000" stroke-width="2.4" fill="none"><rect x="-16" y="-16" width="32" height="32" rx="3" fill="#FFD400"/><path d="M-12,0 L-8,0 -5,-7 0,7 5,-7 8,0 12,0"/></g><g transform="translate(1455,1093) scale(0.8333333333333334)" stroke="#000" stroke-width="2.4" fill="none"><rect x="-16" y="-16" width="32" height="32" rx="3" fill="#FF7300"/><path d="M-12,0 H-7 M-7,-9 L7,0 -7,9 Z M7,-10 V10 M7,0 H12"/></g><g transform="translate(1455,1181) scale(0.8333333333333334)" stroke="#000" stroke-width="2.4" fill="none"><rect x="-16" y="-16" width="32" height="32" rx="3" fill="#00D9E8"/><path d="M-12,0 H-4 M-4,-10 V10 M4,-10 V10 M4,0 H12"/></g><g transform="translate(1455,1269) scale(0.8333333333333334)" stroke="#000" stroke-width="2.4" fill="none"><rect x="-16" y="-16" width="32" height="32" rx="3" fill="#FFD400"/><path d="M-12,0 L-8,0 -5,-7 0,7 5,-7 8,0 12,0"/></g><g transform="translate(1455,1357) scale(0.8333333333333334)" stroke="#000" stroke-width="2.4" fill="none"><rect x="-16" y="-16" width="32" height="32" rx="3" fill="#FFD400"/><path d="M-12,0 L-8,0 -5,-7 0,7 5,-7 8,0 12,0"/></g><g transform="translate(1455,1445) scale(0.8333333333333334)" stroke="#000" stroke-width="2.4" fill="none"><rect x="-16" y="-16" width="32" height="32" rx="3" fill="#FFD400"/><path d="M-12,0 L-8,0 -5,-7 0,7 5,-7 8,0 12,0"/></g><g transform="translate(1455,1533) scale(0.8333333333333334)" stroke="#000" stroke-width="2.4" fill="none"><rect x="-16" y="-16" width="32" height="32" rx="3" fill="#FF7300"/><path d="M-12,0 H-7 M-7,-9 L7,0 -7,9 Z M7,-10 V10 M7,0 H12"/></g><g transform="translate(1455,1621) scale(0.8333333333333334)" stroke="#000" stroke-width="2.4" fill="none"><rect x="-16" y="-16" width="32" height="32" rx="3" fill="#00D9E8"/><path d="M-12,0 H-4 M-4,-10 V10 M4,-10 V10 M4,0 H12"/></g><g transform="translate(1455,1709) scale(0.8333333333333334)" stroke="#000" stroke-width="2.4" fill="none"><rect x="-16" y="-16" width="32" height="32" rx="3" fill="#FFD400"/><path d="M-12,0 L-8,0 -5,-7 0,7 5,-7 8,0 12,0"/></g><g transform="translate(1455,1797) scale(0.8333333333333334)" stroke="#000" stroke-width="2.4" fill="none"><rect x="-16" y="-16" width="32" height="32" rx="3" fill="#FFD400"/><path d="M-12,0 L-8,0 -5,-7 0,7 5,-7 8,0 12,0"/></g><g transform="translate(1455,1885) scale(0.8333333333333334)" stroke="#000" stroke-width="2.4" fill="none"><rect x="-16" y="-16" width="32" height="32" rx="3" fill="#FFD400"/><path d="M-12,0 L-8,0 -5,-7 0,7 5,-7 8,0 12,0"/></g><g transform="translate(1455,1973) scale(0.8333333333333334)" stroke="#000" stroke-width="2.4" fill="none"><rect x="-16" y="-16" width="32" height="32" rx="3" fill="#FFD400"/><path d="M-12,0 L-8,0 -5,-7 0,7 5,-7 8,0 12,0"/></g><g transform="translate(1455,2061) scale(0.8333333333333334)" stroke="#000" stroke-width="2.4" fill="none"><rect x="-16" y="-16" width="32" height="32" rx="3" fill="#FFD400"/><path d="M-12,0 L-8,0 -5,-7 0,7 5,-7 8,0 12,0"/></g><g transform="translate(1455,2149) scale(0.8333333333333334)" stroke="#000" stroke-width="2.4" fill="none"><rect x="-16" y="-16" width="32" height="32" rx="3" fill="#FFD400"/><path d="M-12,0 L-8,0 -5,-7 0,7 5,-7 8,0 12,0"/></g><g transform="translate(1455,2237) scale(0.8333333333333334)" stroke="#000" stroke-width="2.4" fill="none"><rect x="-16" y="-16" width="32" height="32" rx="3" fill="#FFD400"/><path d="M-12,0 L-8,0 -5,-7 0,7 5,-7 8,0 12,0"/></g><g transform="translate(1455,2325) scale(0.8333333333333334)" stroke="#000" stroke-width="2.4" fill="none"><rect x="-16" y="-16" width="32" height="32" rx="3" fill="#FFD400"/><path d="M-12,0 L-8,0 -5,-7 0,7 5,-7 8,0 12,0"/></g><g transform="translate(1455,2413) scale(0.8333333333333334)" stroke="#000" stroke-width="2.4" fill="none"><rect x="-16" y="-16" width="32" height="32" rx="3" fill="#FFD400"/><path d="M-12,0 L-8,0 -5,-7 0,7 5,-7 8,0 12,0"/></g><g transform="translate(1455,2501) scale(0.8333333333333334)" stroke="#000" stroke-width="2.4" fill="none"><rect x="-16" y="-16" width="32" height="32" rx="3" fill="#FFD400"/><path d="M-12,0 L-8,0 -5,-7 0,7 5,-7 8,0 12,0"/></g><g transform="translate(1455,2589) scale(0.8333333333333334)" stroke="#000" stroke-width="2.4" fill="none"><rect x="-16" y="-16" width="32" height="32" rx="3" fill="#FFD400"/><path d="M-12,0 L-8,0 -5,-7 0,7 5,-7 8,0 12,0"/></g><g transform="translate(1455,2677) scale(0.8333333333333334)" stroke="#000" stroke-width="2.4" fill="none"><rect x="-16" y="-16" width="32" height="32" rx="3" fill="#FFD400"/><path d="M-12,0 L-8,0 -5,-7 0,7 5,-7 8,0 12,0"/></g><g transform="translate(1455,2765) scale(0.8333333333333334)" stroke="#000" stroke-width="2.4" fill="none"><rect x="-16" y="-16" width="32" height="32" rx="3" fill="#FFD400"/><path d="M-12,0 L-8,0 -5,-7 0,7 5,-7 8,0 12,0"/></g><g transform="translate(1455,2853) scale(0.8333333333333334)" stroke="#000" stroke-width="2.4" fill="none"><rect x="-16" y="-16" width="32" height="32" rx="3" fill="#FFD400"/><path d="M-12,0 L-8,0 -5,-7 0,7 5,-7 8,0 12,0"/></g><g transform="translate(1455,2941) scale(0.8333333333333334)" stroke="#000" stroke-width="2.4" fill="none"><rect x="-16" y="-16" width="32" height="32" rx="3" fill="#FFD400"/><path d="M-12,0 L-8,0 -5,-7 0,7 5,-7 8,0 12,0"/></g><g transform="translate(1455,3029) scale(0.8333333333333334)" stroke="#000" stroke-width="2.4" fill="none"><rect x="-16" y="-16" width="32" height="32" rx="3" fill="#F38BD5"/><path d="M-12,3 H-4 M-4,-5 V11 M4,-5 Q0,3 4,11 M4,3 H12 M5,-10 H13 M9,-14 V-6"/></g><g transform="translate(1455,3117) scale(0.8333333333333334)" stroke="#000" stroke-width="2.4" fill="none"><rect x="-16" y="-16" width="32" height="32" rx="3" fill="#00D9E8"/><path d="M-12,0 H-4 M-4,-10 V10 M4,-10 V10 M4,0 H12"/></g><g transform="translate(1455,3205) scale(0.8333333333333334)" stroke="#000" stroke-width="2.4" fill="none"><rect x="-16" y="-16" width="32" height="32" rx="3" fill="#F38BD5"/><path d="M-12,3 H-4 M-4,-5 V11 M4,-5 Q0,3 4,11 M4,3 H12 M5,-10 H13 M9,-14 V-6"/></g><g transform="translate(1455,3293) scale(0.8333333333333334)" stroke="#000" stroke-width="2.4" fill="none"><rect x="-16" y="-16" width="32" height="32" rx="3" fill="#00D9E8"/><path d="M-12,0 H-4 M-4,-10 V10 M4,-10 V10 M4,0 H12"/></g></svg>

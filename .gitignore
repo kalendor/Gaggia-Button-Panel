@@ -1,0 +1,6 @@
+.pio/
+.vscode/
+wifi_private.h
+*.bin
+*.elf
+.env*
