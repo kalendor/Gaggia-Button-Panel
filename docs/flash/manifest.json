@@ -1,15 +1,34 @@
 {
   "name": "Gaggia Button Panel",
-  "version": "5.0",
+  "version": "5.0.2",
   "new_install_prompt_erase": true,
   "new_install_improv_wait_time": 20,
-  "builds": [{
-    "chipFamily": "ESP32-C6",
-    "parts": [
-      { "path": "bootloader.bin", "offset": 0 },
-      { "path": "partitions.bin", "offset": 32768 },
-      { "path": "boot_app0.bin", "offset": 57344 },
-      { "path": "firmware.bin", "offset": 65536 }
-    ]
-  }]
+  "builds": [
+    {
+      "chipFamily": "ESP32-C6",
+      "parts": [
+        {
+          "path": "bootloader.bin",
+          "offset": 0
+        },
+        {
+          "path": "partitions.bin",
+          "offset": 32768
+        },
+        {
+          "path": "boot_app0.bin",
+          "offset": 57344
+        },
+        {
+          "path": "firmware.bin",
+          "offset": 65536
+        }
+      ]
+    }
+  ],
+  "ota": {
+    "target": "xiao-esp32c6-nine-opto-d10",
+    "bytes": 1175648,
+    "sha256": "8d1188633e36d469891c97bb911f357764934e93b1de6af535a9270457dc763a"
+  }
 }

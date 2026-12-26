@@ -10,7 +10,7 @@
 <p class="intro">Three illuminated buttons for the Gaggia Classic E24. Press once to brew. When GaggiMate finishes the shot, the panel releases the switch and turns the light off.</p>
 <a class="btn" href="#parts">Start the build ↓</a> <a class="btn alt" href="#check">Open checklist</a> <a class="btn" href="#install">Flash USB ↓</a></div>
 <figure><img src="panel.svg" alt="Illustration of a three-button front panel with power and brew illuminated above a portafilter"><figcaption>01 &nbsp; Power &emsp; 02 &nbsp; Brew &emsp; 03 &nbsp; Steam</figcaption></figure></section>
-<div class="spec"><b>5.0 <small>Firmware</small></b><b>09 <small>PC817C</small></b><b>04 <small>Relay channels</small></b><b>45 min <small>Auto-off</small></b></div>
+<div class="spec"><b>5.0.2 <small>Firmware</small></b><b>09 <small>PC817C</small></b><b>04 <small>Relay channels</small></b><b>45 min <small>Auto-off</small></b></div>
 <section class="split"><div><small>System overview</small><h2>One press, two paths</h2>
 <p>The XIAO reads momentary switches and holds relay contacts in the state a stock rocker switch would maintain. A second press releases the function. Brew and steam cannot be active together. The LEDs show the panel’s commanded state, not proof of pump operation or heater power.</p>
 <h3>Control travels by wire</h3><p>Three optocouplers read the switches, three switch the LED returns and three drive the relay inputs. Power drives channels 1 and 4 together. Channel 1 controls the existing power SSR, 2 emulates brew, 3 emulates steam and 4 switches accessories such as the tank light and display.</p>
@@ -52,13 +52,13 @@
 <ol start="8"><li><h3>Separate the switch and lamp wiring</h3>With the button disconnected, find the pair that closes only when pressed. Run its common to ground and NO to the A terminal. Each rated, current-limited LED gets +5 V from the left outer rail. Its individual negative returns to the matching J terminal. Remove old ties between LED− and switch ground. Buttons with an internally shared negative need a different driver.</li>
 <li><h3>Connect the relay logic</h3>With power removed, set all four selectors to LOW. Use the module’s documented 5 V and ground arrangement. Split J17 to IN1 and IN4 using a suitable splice. Connect J19 to IN2 and J21 to IN3. Leave every COM, NO and NC load terminal disconnected for bench work.</li></ol>
 <details><summary>All 20 external harness connections</summary><div id="external"></div></details></section>
-<section id="install"><small>USB installer · Firmware 5.0</small><h2>Flash your XIAO</h2>
+<section id="install"><small>USB installer · Firmware 5.0.2</small><h2>Flash your XIAO</h2>
 <p>Install the nine-optocoupler D10 firmware directly from desktop Chrome or Edge. No IDE or downloads required. Use a computer with a USB-C data cable.</p>
 <div class="warning"><b>Only select the Seeed Studio XIAO ESP32-C6.</b> Unplug the machine and remove the XIAO from its socket. Connect the loose board to USB alone. Flashing replaces the selected board’s firmware. Erasing also deletes saved settings. The installer can detect the chip family but cannot identify your wiring.</div>
 <ol><li>Close serial monitors and other flashing tabs. Click <b>Connect via USB</b> and choose the port that appeared when you connected the XIAO.</li>
 <li>Choose <b>Install Gaggia Button Panel</b>. For a new or repurposed board, select erase if offered and confirm. Wait for completion without unplugging.</li>
 <li>For physical controls only, skip Wi-Fi. Otherwise choose a trusted 2.4 GHz network and enter its password over USB. The XIAO saves it locally. The dashboard and updates have <b>no login</b>. Restrict access to trusted devices.</li>
-<li>With Wi-Fi enabled, open <code>http://gaggia.local</code> or the IP shown by the installer. Check version 5.0. Disconnect USB before returning to the <a href="#test">bench tests</a>.</li></ol>
+<li>With Wi-Fi enabled, open <code>http://gaggia.local</code> or the IP shown by the installer. Check version 5.0.2. Disconnect USB before returning to the <a href="#test">bench tests</a>.</li></ol>
 <esp-web-install-button manifest="flash/manifest.json">
 <button slot="activate">Connect via USB</button>
 <span slot="unsupported">Use desktop Chrome or Edge with Web Serial, or follow the PlatformIO instructions below.</span>
@@ -70,7 +70,7 @@
 <details><summary>Change Wi-Fi or restore a private build</summary><p>Reconnect the detached board by USB and use the Wi-Fi option without reinstalling. USB provisioning is available on the public build with machine power off. A private build with compiled credentials uses those instead. Reinstalling a public image cannot recover settings compiled into a previous private image.</p></details>
 <p>Powered by <a href="https://esphome.github.io/esp-web-tools/">ESP Web Tools</a> 10.5.2 and <a href="https://www.improv-wifi.com/serial/">Improv Serial</a>.</p><p><b>Hardware tested.</b> The project maintainer successfully installed firmware 5.0 through the browser and connected the XIAO ESP32-C6 to Wi-Fi using the installer.</p>
 </section>
-<section id="software"><small>04 / Firmware 5.0</small><h2>Manual build with PlatformIO</h2>
+<section id="software"><small>04 / Firmware 5.0.2</small><h2>Manual build with PlatformIO</h2>
 <p><a class="btn" href="https://github.com/kalendor/Gaggia-Button-Panel/archive/refs/heads/main.zip">Download source ZIP ↓</a></p>
 <ol><li>Install <a href="https://platformio.org/install/ide?install=vscode">PlatformIO for VS Code</a>. Extract the ZIP and open the folder containing <code>platformio.ini</code>. Keep the included libraries and the default OTA partition layout.</li>
 <li>For physical controls only, leave the defaults. To enable Wi-Fi, create <code>ButtonPanelESP32C6/wifi_private.h</code> with the following two lines. Use your own network values. Keep the file and compiled images private.</li></ol>
@@ -81,7 +81,7 @@ constexpr char WIFI_PASSWORD[] = "YOUR_WIFI_PASSWORD";</pre>
 <pre>pio run -e seeed_xiao_esp32c6
 pio run -e seeed_xiao_esp32c6 -t upload</pre>
 <ol start="4"><li>Use the serial monitor at 115200 baud. If configured, open <code>http://gaggia.local</code> on the same LAN or use the panel’s IP. Check the version at the bottom. Disconnect USB before fitting the XIAO. The separate GaggiMate host is <code>gaggimate.local</code>, defined in <code>telemetry.h</code>.</li></ol>
-<h3>Later updates over Wi-Fi</h3><p>Build with the same private header. Turn machine power off in the dashboard while keeping the panel powered. Expand Firmware update and select <code>.pio/build/seeed_xiao_esp32c6/firmware.bin</code>. Confirm once and wait for restart. Check the version after reconnecting. If confirmation fails, verify the running version before retrying. Use the <a href="#install">USB installer</a> for first installation or recovery.</p>
+<h3>Later updates over Wi-Fi</h3><p>From firmware 5.0.1 onward, open Firmware update on <code>http://gaggia.local</code> and choose <b>Check for updates</b>. Turn machine power off but leave the panel powered. If a newer release is offered, choose <b>Download and install</b> and confirm. Keep the browser open and on the local network. It fetches the application over HTTPS and sends it to the panel, which checks the SHA-256 digest before committing the update. Verify the version after restart. Use USB for recovery or to upgrade an older public 5.0 panel.</p>
 </section>
 <section id="test"><small>05 / Commissioning</small><h2>Test before installation</h2>
 <p>Keep the machine unplugged and the relay contacts empty. Remove power before changing connections. Make continuity checks only on an unpowered board.</p>

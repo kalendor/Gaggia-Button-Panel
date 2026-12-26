@@ -36,3 +36,9 @@ Independent community project. No affiliation with Gaggia or GaggiMate.
 [Flash a loose XIAO ESP32-C6 over USB](https://kalendor.github.io/Gaggia-Button-Panel/#install) in desktop Chrome or Edge. Disconnect machine and external power first. The public 5.0 image supports optional Improv Serial setup. USB Wi-Fi settings are stored in NVS and survive normal app updates. Erasing the device clears them. Compiled credentials override USB provisioning.
 
 The site hosts [ESP Web Tools 10.5.2](https://www.npmjs.com/package/esp-web-tools/v/10.5.2) from the upstream dist/web bundle with its Apache 2.0 license. The manifest targets only ESP32-C6. Rebuild the public images only from a clean release tree without wifi_private.h. Never publish personal builds. Keep the bootloader, partition table, boot_app0 and application matched to the same framework and build. **Hardware tested.** The project maintainer successfully installed firmware 5.0 through the browser and connected the XIAO ESP32-C6 to Wi-Fi using the installer.
+
+## Dashboard updates from 5.0.1
+
+Open Firmware update at http://gaggia.local and check for updates. The browser retrieves the public manifest and transfers the application with the machine off. Leave the page open until restart. The ESP32 validates SHA-256 before committing. This is a transfer integrity check, not a signature or access control. Use a trusted LAN. A build with private credentials saves them to panelwifi in NVS so they survive installing a public image without erasing.
+
+For release maintainers, build in a clean checkout without a private header. Publish the new application and manifest together. Use a three-part numeric version matching PANEL_VERSION. Set ota.target to xiao-esp32c6-nine-opto-d10, ota.bytes to the exact firmware.bin length and ota.sha256 to its lowercase SHA-256 digest. Never publish the personalized image.

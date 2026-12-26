@@ -9,8 +9,24 @@ Credentials saved{}, pending{};
 bool joining=false, scanning=false;
 uint32_t started=0;
 void load() {
-  if (*WIFI_SSID) return;
   Preferences prefs;
+  // A private build can move to the public image without losing its network.
+  if (*WIFI_SSID) {
+    if (strlen(WIFI_SSID)>32 || strlen(WIFI_PASSWORD)>64) return;
+    Credentials configured{};
+    strcpy(configured.ssid,WIFI_SSID);
+    strcpy(configured.pass,WIFI_PASSWORD);
+    if (prefs.begin("panelwifi",false)) {
+      Credentials existing{};
+      if ((prefs.getBytesLength("wifi")==sizeof(existing) &&
+           prefs.getBytes("wifi",&existing,sizeof(existing))==sizeof(existing) &&
+           memcmp(&existing,&configured,sizeof(existing))==0) ||
+          prefs.putBytes("wifi",&configured,sizeof(configured))==sizeof(configured))
+        saved=configured;
+      prefs.end();
+    }
+    return;
+  }
   if (prefs.begin("panelwifi",true)) {
     if (prefs.getBytesLength("wifi")==sizeof(saved))
       prefs.getBytes("wifi",&saved,sizeof(saved));

@@ -8,7 +8,7 @@ constexpr char WIFI_PASSWORD[] = "";
 constexpr char HOSTNAME[] = "gaggia";
 
 // ESP HIGH drives PC817C inputs. Set all four relay selectors to LOW.
-constexpr char PANEL_VERSION[] = "5.0";
+constexpr char PANEL_VERSION[] = "5.0.2";
 constexpr uint32_t BREW_LIMIT_MS = 120000;
 constexpr uint32_t BREW_FEEDBACK_MS = 10000;
 constexpr bool RELAY_ACTIVE_HIGH = true;

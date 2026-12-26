@@ -8,6 +8,7 @@
 #include <Espalexa.h>
 #include <ESPmDNS.h>
 #include <Update.h>
+#include <mbedtls/sha256.h>
 #include <esp_ota_ops.h>
 
 #include <ArduinoJson.h>
@@ -53,6 +54,8 @@ uint32_t alexaRetryAt = 0;
 bool updateLocked = false, uploadComplete = false, rebootPending = false;
 bool acceptingFirmware = false;
 uint32_t uploadTouched = 0, rebootAt = 0;
+mbedtls_sha256_context otaHash{};
+String expectedHash;
 size_t expectedFirmwareSize = 0;
 String uploadError;
 size_t otaBytes = 0, otaLogBytes = 0;
@@ -67,6 +70,8 @@ void logOta(const char *stage) {
 }
 
 void releaseUpdateLock() {
+  mbedtls_sha256_free(&otaHash);
+  expectedHash = "";
   if (Update.isRunning()) Update.abort();
   for (Button *button : {&powerButton, &brewButton, &steamButton}) {
     button->stable = button->last = digitalRead(button->pin);
@@ -220,7 +225,7 @@ void serviceControls() {
 void sendStatus() {
   uint32_t elapsed = millis() - lastActivity;
   uint32_t remaining = powerState && elapsed < AUTO_OFF_MS ? (AUTO_OFF_MS - elapsed) / 1000 : 0;
-  String json = String("{\"power\":") + (powerState ? "true" : "false") +
+  String json = String("{\"usbWifi\":") + (*PanelUSB::saved.ssid ? "true" : "false") + ",\"power\":" + (powerState ? "true" : "false") +
     ",\"function\":\"" + (activeFunction == 1 ? "brew" : activeFunction == 2 ? "steam" : "idle") +
     "\",\"remainingSeconds\":" + String(remaining) +
     ",\"updating\":" + (updateLocked ? "true" : "false") +
@@ -259,6 +264,12 @@ void receiveFirmware() {
         upload.name != "firmware" || !upload.filename.endsWith(".bin")) {
       uploadError = "Choose an application firmware.bin that fits the OTA slot."; return;
     }
+    expectedHash = server.header("X-Firmware-SHA256");
+    {
+      if (expectedHash.length()!=64) {uploadError="Invalid checksum."; return;}
+      mbedtls_sha256_init(&otaHash);
+      if (mbedtls_sha256_starts(&otaHash,0)!=0) {uploadError="Checksum unavailable."; return;}
+    }
     updateLocked = true;
     updateOutputs();
     logOta("begin");
@@ -271,6 +282,8 @@ void receiveFirmware() {
   } else if (upload.status == UPLOAD_FILE_WRITE && acceptingFirmware && updateLocked && !uploadError.length()) {
     const uint32_t writeStarted = millis();
     const size_t written = uploadComplete ? 0 : Update.write(upload.buf, upload.currentSize);
+    if (expectedHash.length() && mbedtls_sha256_update(&otaHash,upload.buf,written)!=0)
+      uploadError="Checksum calculation failed.";
     otaBytes += written;
     otaMaxWriteMs = max(otaMaxWriteMs, millis()-writeStarted);
     if (otaBytes-otaLogBytes >= 32768) { otaLogBytes = otaBytes; logOta("writing"); }
@@ -299,6 +312,18 @@ void finishFirmware() {
     server.send(400, "text/plain", uploadError.length() ? uploadError : "No complete firmware received.");
     return;
   }
+  if (expectedHash.length()) {
+    uint8_t digest[32];
+    char hex[65];
+    bool ok=mbedtls_sha256_finish(&otaHash,digest)==0;
+    if (ok) for (size_t i=0;i<32;i++) snprintf(hex+2*i,3,"%02x",digest[i]);
+    if (!ok || !expectedHash.equalsIgnoreCase(hex)) {
+      releaseUpdateLock();
+      server.send(400,"text/plain","Checksum mismatch. Previous firmware retained.");
+      return;
+    }
+    mbedtls_sha256_free(&otaHash);
+  }
   if (!Update.end()) {
     releaseUpdateLock();
     server.send(400, "text/plain", "Firmware validation failed. Previous firmware retained.");
@@ -317,8 +342,8 @@ void setupNetwork() {
     Serial.println("Wi-Fi disabled: configure SSID.");
     return;
   }
-  const char *headers[] = {"X-Panel-Request", "X-Firmware-Size"};
-  server.collectHeaders(headers, 2);
+  const char *headers[] = {"X-Panel-Request", "X-Firmware-Size","X-Firmware-SHA256"};
+  server.collectHeaders(headers, 3);
   server.on("/", HTTP_GET, []() {
     server.sendHeader("Cache-Control", "no-store");
     server.sendHeader("X-Frame-Options", "DENY");
