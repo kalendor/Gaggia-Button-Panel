@@ -190,7 +190,7 @@ const board = {
    "HOLD: LED outputs",
    "One 330Ω / PC817C circuit",
    "Each actual button LED",
-   "Prototype each LED output off-board at 5V, with its built-in LED resistor. Confirm full brightness and reliable OFF. Prior 0.150–0.155mA readings were not independently verified; do not assume they establish drive capacity."
+   "Prototype each LED output off-board at 5V, with its built-in LED resistor. Confirm full brightness and reliable OFF. Confirm operating current against the actual optocoupler and LED specifications."
   ],
   [
    11,

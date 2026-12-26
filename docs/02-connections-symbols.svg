@@ -648,7 +648,7 @@
 <text x="2525" y="2725" font-family="Arial" font-size="25" fill="#172b43" font-weight="normal">R22 / R23 / R24 pull relay inputs UP to 5V.</text>
 <text x="2525" y="2770" font-family="Arial" font-size="25" fill="#172b43" font-weight="normal">Remove old direct-GPIO IN-to-GND pull-downs.</text>
 <text x="2525" y="2815" font-family="Arial" font-size="25" fill="#172b43" font-weight="normal">Never connect relay collectors directly to ESP32 pins.</text>
-<text x="2525" y="2940" font-family="Arial" font-size="30" fill="#172b43" font-weight="bold">Firmware 4.0 • new optocoupler board only</text>
+<text x="2525" y="2940" font-family="Arial" font-size="30" fill="#172b43" font-weight="bold">Firmware 5.0 • new optocoupler board only</text>
 <text x="2525" y="2995" font-family="Arial" font-size="27" fill="#172b43" font-weight="normal">Power/light: D10 / GPIO18 → U7</text>
 <text x="2525" y="3038" font-family="Arial" font-size="27" fill="#172b43" font-weight="normal">Brew: D7 / GPIO17 → U8</text>
 <text x="2525" y="3081" font-family="Arial" font-size="27" fill="#172b43" font-weight="normal">Steam: D8 / GPIO19 → U9</text>
