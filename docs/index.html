@@ -1,108 +1,378 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gaggimate Button Controller · Build guide for GaggiMate Pro</title>
-<meta name="description" content="Build a three-button ESP32-C6 controller for GaggiMate Pro. Illustrated ElectroCookie layout, parts, firmware, bench checks and interactive wiring checklist.">
-<link rel="stylesheet" href="milano.css"><script defer src="board.js"></script><script defer src="guide.js"></script><script type="module" src="esp-web-tools/install-button.js"></script></head>
-<body id="top"><header><div><b>Front panel controller</b><br>project by <a href="https://github.com/kalendor">kalendor</a></div><a class="source" href="https://github.com/kalendor/Gaggia-Button-Panel">GitHub ↗</a></header>
-<nav><a href="#start">Overview</a><a href="#parts">Parts</a><a href="#wiring">Wiring</a><a href="#build">Assembly</a><a href="#install">Flash USB</a><a href="#software">Firmware</a><a href="#test">Testing</a><a href="#check">Checklist</a><a href="#help">Troubleshooting</a></nav>
-<main><section class="hero" id="start"><div><small>GaggiMate Pro &nbsp; / &nbsp; XIAO ESP32-C6</small>
-<h1>Gaggia Switch Mod<span>.</span></h1>
-<p class="intro">Upgrade your switches to LED lit momentary push buttons. Press once to brew. When GaggiMate finishes the shot, the panel releases the switch and turns the light off.</p>
-<a class="btn" href="#parts">Start the build ↓</a> <a class="btn alt" href="#check">Open checklist</a> <a class="btn" href="#install">Flash USB ↓</a></div>
-<figure><img src="panel.svg?v=classic" width="360" height="480" style="height:auto;border-radius:16px" alt="Gaggia Classic with a round GaggiMate display and three silver buttons, the power ring glowing red"><figcaption>01 &nbsp; Power &emsp; 02 &nbsp; Brew &emsp; 03 &nbsp; Steam</figcaption></figure></section>
-<div class="spec"><b>5.0.2 <small>Firmware</small></b><b>09 <small>PC817C</small></b><b>04 <small>Relay channels</small></b><b>45 min <small>Auto-off</small></b></div>
-<section class="split"><div><small>System overview</small><h2>One press, two paths</h2>
-<p>The XIAO reads momentary switches and holds relay contacts in the state a stock rocker switch would maintain. A second press releases the function. Brew and steam cannot be active together. The LEDs show the panel’s commanded state, not proof of pump operation or heater power.</p>
-<h3>Control travels by wire</h3><p>Three optocouplers read the switches, three switch the LED returns and three drive the relay inputs. Power drives channels 1 and 4 together. Channel 1 controls the existing power SSR, 2 emulates brew, 3 emulates steam and 4 switches accessories such as the tank light and display.</p>
-<h3>Feedback travels by Wi-Fi</h3><p>While powered on, the panel listens to <code>ws://gaggimate.local/ws</code>. It reads temperature, pressure, standby and process events. After seeing infusion or brew, it releases brew on two fresh inactive reports. GaggiMate manages heating, pump control and profiles. Select its brew startup mode if you want automatic warm-up.</p>
-<p><b>Reference build</b> · Classic E24, GaggiMate Pro 1.10, a Waveshare 1.75″ AMOLED and the D10 panel. Confirm compatibility before adapting another machine.</p></div>
-<figure><img class="phone" src="5-mobile.png" alt="Milano dashboard preview with auto-off timer, boiler temperature, pressure, power, brew, steam, maintenance and firmware controls"><figcaption>Milano dashboard · simulated readings</figcaption></figure></section>
-<div class="warning"><b>Work on the low-voltage panel only.</b> Unplug the machine, remove USB and DC power and disconnect all relay loads before assembly. Use an isolated, regulated bench supply for tests. Shared ground means the optocouplers do not provide galvanic isolation. Keep mains off the protoboard. Have a qualified technician verify the SSR, power supply, fusing, protective earth, thermal protection and load wiring against the exact machine and <a href="https://docs.gaggimate.eu/">GaggiMate documentation</a>. Never rely on software as a safety cutoff or leave heating unattended.</div>
-<section id="parts"><small>01 / Sourcing</small><h2>Bill of materials</h2>
-<p>Quantities cover one D10 panel. Buy through-hole parts and check the physical clearances before soldering. The extra light and display are optional loads.</p><a href="parts.csv" download>Download parts list ↓</a>
-<div id="bom"></div>
-<h3>On the bench</h3><p>Bring a temperature-controlled iron, fine solder, flux, flush cutters, a stripper, magnification, a continuity and DC voltage meter, labels and a current-limited bench supply. Use insulated extensions for long leads. Measure each resistor before fitting it.</p>
-<p><b>References</b> · <a href="https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/">Seeed pinout</a> · <a href="https://www.amazon.com/dp/B07ZYNWJ1S">ElectroCookie board</a> · <a href="https://www.farnell.com/datasheets/73758.pdf">PC817 family datasheet</a>. Verify the exact device manufacturer, pinout and current ratings.</p></section>
-<section id="wiring"><small>02 / Bench drawings</small><h2>Read the board</h2>
-<p>Look at the component side with row 1 at the top and USB at row 30. The solder side is mirrored. Each numbered row has two independent strips, A–E and F–J. Adjacent numbers are separate. Verify the copper with a meter. No cuts are required.</p>
-<div class="plates"><a href="01-components-symbols.svg" target="_blank"><img src="01-components-symbols.svg" alt="All nine ICs, passive components, terminals and headers">A &nbsp; Component placement ↗</a><a href="02-connections-symbols.svg" target="_blank"><img src="02-connections-symbols.svg" alt="Insulated jumpers and power connections">B &nbsp; Insulated connections ↗</a></div>
-<p>Open either vector drawing in a new tab to zoom or print. Follow the endpoint labels. Wires crossing a row do not connect to intermediate holes.</p>
-<h3>Front panel harness</h3><div class="scroll"><table><thead><tr><th>Button</th><th>NO → input</th><th>LED − → driver</th><th>Relay input → driver</th></tr></thead><tbody>
-<tr><td>Power</td><td>A3 · D0 / GPIO0</td><td>J10 · D3 / GPIO21</td><td>J17 · D10 / GPIO18 · IN1 + IN4</td></tr>
-<tr><td>Brew</td><td>A5 · D1 / GPIO1</td><td>J12 · D4 / GPIO22</td><td>J19 · D7 / GPIO17 · IN2</td></tr>
-<tr><td>Steam</td><td>A7 · D2 / GPIO2</td><td>J14 · D5 / GPIO23</td><td>J21 · D8 / GPIO19 · IN3</td></tr></tbody></table></div>
-<p>The GPIOs connect through the circuits below. <b>Never connect a 5 V relay input or LED supply directly to a GPIO.</b> D6 and D9 are unused. Hole D10 and the XIAO pin named D10 are different places.</p>
-<h3>Trace one channel</h3><p>Select a function to trace all three optocouplers. Each line shows one electrical path. Repeated holes represent the same junction.</p>
-<div class="tabs" id="channels"><button aria-pressed="true">Power</button><button aria-pressed="false">Brew</button><button aria-pressed="false">Steam</button></div><div id="paths" aria-live="polite"></div>
-<h3>Find a hole</h3><label for="hole">Enter a coordinate such as B23 to see the other holes on its copper strip.</label><br><input id="hole" value="B23" maxlength="3" autocomplete="off"><div id="lookup" aria-live="polite"></div>
-<a href="holes.csv" download>Download all 300 holes and rail notes ↓</a></section>
-<section id="build"><small>03 / Assembly</small><h2>Build from the rails up</h2>
-<p>Use the <a href="#check">numbered checklist</a> alongside these steps. Stop at each hold point until the result is verified. Test one driver with your actual LED and the combined IN1 + IN4 load before committing the full board.</p>
-<ol>
-<li><h3>Map the rails</h3>Mark the left outer rail +5 V and the right outer rail 3.3 V. Both inner rails are ground. Link only those two grounds with W24. Verify end-to-end continuity along each rail and isolation between the positive rails. Check any factory power jumpers before fitting them.</li>
-<li><h3>Dry-fit the connectors</h3>Place two seven-pin sockets at D24–D30 and H24–H30. With no power, align the XIAO facing USB down. Tack a pin per strip, remove the XIAO and finish the joints. Fit the three blocks at A3/5/7, J10/12/14 and J17/19/21 with the entries facing out. Check the spacing before forcing any lead.</li>
-<li><h3>Orient the nine optocouplers</h3>Straddle the gap with pin 1 at E on the smaller row number. Pin 2 sits below it. Across the gap, pin 3 sits opposite pin 2 and pin 4 opposite pin 1. Check the dot on every package before soldering. Dry-fit all adjacent bodies together.</li></ol>
-<div id="ics"></div>
-<ol start="4"><li><h3>Build the button inputs</h3>At U1–U3 fit a 680 Ω feed and the reverse protection diode across pins 1 and 2, stripe toward pin 1. The switch completes the path to ground. Pin 4 has a 10 kΩ pull-up to 3.3 V, followed by 1 kΩ in series to the input. C1–C3 go from the filtered side to ground. A press pulls the input low.</li>
-<li><h3>Build the six outputs</h3>At U4–U9 fit 330 Ω from each XIAO output to pin 1. Fit 47 kΩ across pins 1 and 2. Ground pins 2 and 3. Fit R22–R24 from the relay collectors to 5 V only. A HIGH from the XIAO makes the collector pull LOW. Remove any old direct-drive pull-downs.</li>
-<li><h3>Feed both capacitor pairs</h3>Jumper C9 to 5 V. A9 holds C4 positive and B9 holds C5. Jumper C23 to 3.3 V. A23 holds C6 positive and B23 holds C7. Connect all four other leads to ground. The electrolytic stripe marks negative. The ceramics can face either way.</li>
-<li><h3>Run the insulated jumpers</h3>Work through W01–W24. A30 feeds the XIAO from 5 V, A29 is ground, and A28 supplies the 3.3 V rail from the XIAO. Use a separate free rail hole for each landing. Inspect each joint from the mirrored side. Check for shorts with all power removed.</li></ol>
-<details><summary>All 34 passive components and both endpoints</summary><div id="passives"></div></details>
-<details><summary>All 24 insulated jumpers</summary><div id="jumpers"></div></details>
-<ol start="8"><li><h3>Separate the switch and lamp wiring</h3>With the button disconnected, find the pair that closes only when pressed. Run its common to ground and NO to the A terminal. Each rated, current-limited LED gets +5 V from the left outer rail. Its individual negative returns to the matching J terminal. Remove old ties between LED− and switch ground. Buttons with an internally shared negative need a different driver.</li>
-<li><h3>Connect the relay logic</h3>With power removed, set all four selectors to LOW. Use the module’s documented 5 V and ground arrangement. Split J17 to IN1 and IN4 using a suitable splice. Connect J19 to IN2 and J21 to IN3. Leave every COM, NO and NC load terminal disconnected for bench work.</li></ol>
-<details><summary>All 20 external harness connections</summary><div id="external"></div></details></section>
-<section id="install"><small>USB installer · Firmware 5.0.2</small><h2>Flash your XIAO</h2>
-<p>Install the nine-optocoupler D10 firmware directly from desktop Chrome or Edge. No IDE or downloads required. Use a computer with a USB-C data cable.</p>
-<div class="warning"><b>Only select the Seeed Studio XIAO ESP32-C6.</b> Unplug the machine and remove the XIAO from its socket. Connect the loose board to USB alone. Flashing replaces the selected board’s firmware. Erasing also deletes saved settings. The installer can detect the chip family but cannot identify your wiring.</div>
-<ol><li>Close serial monitors and other flashing tabs. Click <b>Connect via USB</b> and choose the port that appeared when you connected the XIAO.</li>
-<li>Choose <b>Install Gaggia Button Panel</b>. For a new or repurposed board, select erase if offered and confirm. Wait for completion without unplugging.</li>
-<li>For physical controls only, skip Wi-Fi. Otherwise choose a trusted 2.4 GHz network and enter its password over USB. The XIAO saves it locally. The dashboard and updates have <b>no login</b>. Restrict access to trusted devices.</li>
-<li>With Wi-Fi enabled, open <code>http://gaggia.local</code> or the IP shown by the installer. Check version 5.0.2. Disconnect USB before returning to the <a href="#test">bench tests</a>.</li></ol>
-<esp-web-install-button manifest="flash/manifest.json">
-<button slot="activate">Connect via USB</button>
-<span slot="unsupported">Use desktop Chrome or Edge with Web Serial, or follow the PlatformIO instructions below.</span>
-<span slot="not-allowed">Open this page over HTTPS to use the installer.</span>
-</esp-web-install-button>
-<p id="loading">Loading USB installer… If it stays unavailable, use the manual build below.</p>
-<p><small>XIAO ESP32-C6 only · 4 MB · D10 / D7 / D8</small></p>
-<details><summary>Port missing or installation interrupted?</summary><p>Try a data cable and a direct computer port. Hold BOOT while connecting the loose XIAO, release BOOT and select its port again. After flashing in download mode, press RESET and reconnect to configure Wi-Fi. If a port is busy, close other tabs and serial monitors.</p></details>
-<details><summary>Change Wi-Fi or restore a private build</summary><p>Reconnect the detached board by USB and use the Wi-Fi option without reinstalling. USB provisioning is available on the public build with machine power off. A private build with compiled credentials uses those instead. Reinstalling a public image cannot recover settings compiled into a previous private image.</p></details>
-<p>Powered by <a href="https://esphome.github.io/esp-web-tools/">ESP Web Tools</a> 10.5.2 and <a href="https://www.improv-wifi.com/serial/">Improv Serial</a>.</p><p><b>Hardware tested.</b> The project maintainer successfully installed firmware 5.0 through the browser and connected the XIAO ESP32-C6 to Wi-Fi using the installer.</p>
-</section>
-<section id="software"><small>04 / Firmware 5.0.2</small><h2>Manual build with PlatformIO</h2>
-<p><a class="btn" href="https://github.com/kalendor/Gaggia-Button-Panel/archive/refs/heads/main.zip">Download source ZIP ↓</a></p>
-<ol><li>Install <a href="https://platformio.org/install/ide?install=vscode">PlatformIO for VS Code</a>. Extract the ZIP and open the folder containing <code>platformio.ini</code>. Keep the included libraries and the default OTA partition layout.</li>
-<li>For physical controls only, leave the defaults. To enable Wi-Fi, create <code>ButtonPanelESP32C6/wifi_private.h</code> with the following two lines. Use your own network values. Keep the file and compiled images private.</li></ol>
-<pre>constexpr char WIFI_SSID[] = "YOUR_WIFI_NAME";
-constexpr char WIFI_PASSWORD[] = "YOUR_WIFI_PASSWORD";</pre>
-<div class="warning"><b>Trusted networks only.</b> Version 5.0 has no login. Anyone who can reach the panel may operate the machine or install firmware. Keep it off public networks, restrict access to trusted devices and never forward its port to the internet. The web installer uses USB only after you select a port.</div>
-<ol start="3"><li>Remove the XIAO from the unpowered board. Connect it alone by USB-C data cable. In PlatformIO select <code>seeed_xiao_esp32c6</code>, then Build and Upload. Or use these commands in the PlatformIO terminal with only the target board attached.</li></ol>
-<pre>pio run -e seeed_xiao_esp32c6
-pio run -e seeed_xiao_esp32c6 -t upload</pre>
-<ol start="4"><li>Use the serial monitor at 115200 baud. If configured, open <code>http://gaggia.local</code> on the same LAN or use the panel’s IP. Check the version at the bottom. Disconnect USB before fitting the XIAO. The separate GaggiMate host is <code>gaggimate.local</code>, defined in <code>telemetry.h</code>.</li></ol>
-<h3>Later updates over Wi-Fi</h3><p>From firmware 5.0.1 onward, open Firmware update on <code>http://gaggia.local</code> and choose <b>Check for updates</b>. Turn machine power off but leave the panel powered. If a newer release is offered, choose <b>Download and install</b> and confirm. Keep the browser open and on the local network. It fetches the application over HTTPS and sends it to the panel, which checks the SHA-256 digest before committing the update. Verify the version after restart. Use USB for recovery or to upgrade an older public 5.0 panel.</p>
-</section>
-<section id="test"><small>05 / Commissioning</small><h2>Test before installation</h2>
-<p>Keep the machine unplugged and the relay contacts empty. Remove power before changing connections. Make continuity checks only on an unpowered board.</p>
-<ol><li><b>XIAO removed.</b> Check rail isolation, diode bands and capacitor polarity. Apply regulated 5 V only. Verify A30 against ground, no 5 V on A28 and all four relays released. Stop on unexpected heat or current.</li>
-<li><b>XIAO installed.</b> Disconnect the supply, allow discharge and insert the programmed board. Restore DC only. Verify approximately 3.3 V at A28 and B23. Check J30, J29 and J28 for about 3.3 V released and near zero held.</li>
-<li><b>Power test.</b> Press power once. Expect the power LED and channels 1 and 4 together. Measure both inputs against ground. Confirm they meet the module’s LOW specification simultaneously. Confirm release and HIGH on the second press. If one chatters or fails, stop and re-evaluate the combined sink current.</li>
-<li><b>Function test.</b> With power enabled, toggle brew and steam individually. Check channels 2 and 3, matching LEDs and mutual exclusion. Press power off during each test. All channels must release. Repeat cold starts and resets with loads disconnected. Any unexpected activation is a failed test.</li>
-<li><b>Installation review.</b> A qualified technician should verify clearances, supply headroom including screen and light, heat, strain relief and existing load wiring before connection. Mount the board on insulating supports. Keep the panel supply available when switched loads are off.</li>
-<li><b>Supervised first shot.</b> With the machine assembled, filled and ready, verify manual stop first. Run a known profile and watch for shot-end release. Stop manually if the expected feedback is missing. Record results in the checklist.</li></ol>
-<h3>What the timers actually do</h3><p>Steam releases after 7 minutes. Brew has a 120-second ceiling. After active brewing has been observed, 10 seconds without valid feedback releases it. Fresh inactive reports can also end a failed start after 10 seconds. Without any initial telemetry the full 120 seconds can elapse. Always supervise the shot.</p>
-<p>Maintenance pauses the panel’s 45-minute inactivity shutdown. Exiting restarts that countdown. Steam and brew limits still apply. GaggiMate standby is independent. For optional Alexa power control, discover the device named “Gaggia” on a compatible local Echo network.</p></section>
-<section id="check"><small>06 / Workbench</small><h2>Build checklist</h2>
-<p>Work in order. A hold point means stop until the check passes. Progress stays in this browser on this device. Export a copy before clearing browser data.</p>
-<div id="tools"><b id="count" aria-live="polite"></b><progress id="progress" max="248" value="0"></progress>
-<select aria-label="Build stage" id="stage"><option value="">All stages</option></select> <input type="search" id="query" placeholder="Search J17, R22, W24…" aria-label="Search steps"> <label><input id="hide" type="checkbox"> Hide done</label> <button id="export">Export CSV</button></div>
-<div id="list"></div></section>
-<section id="help"><small>07 / Fault finding</small><h2>Troubleshooting</h2>
-<details><summary>Web control works, but a physical button does nothing</summary>On the isolated bench, compare the affected input with a working channel. Check NO continuity, switch ground, the 680 Ω feed, diode direction, pin 3 ground and the 3.3 V pull-up. A stuck-low input with the NO wire removed suggests a local short or failed component.</details>
-<details><summary>An LED stays on</summary>Check for a shared LED negative or a grounded collector. J10/J12/J14 sink current. Only LED+ receives 5 V. Check the switch and LED terminals independently with the button disconnected.</details>
-<details><summary>The tank light flashes on reset</summary>Disconnect the loads before further tests. Verify D10 at A27, both 47 kΩ and 10 kΩ paths on U7, LOW selectors and no remaining direct GPIO wiring. Firmware cannot guarantee hardware behavior before boot.</details>
-<details><summary>The panel connects, but readings are blank</summary>“Connected” refers to the browser reaching the XIAO. Check the separate GaggiMate host, local name resolution and controller link. Stale readings disappear after about five seconds. Wake GaggiMate if it reports standby.</details>
-<details><summary>The screen sleeps while the power LED stays on</summary>Check the independent GaggiMate standby setting. If the light and display both lose power, check channel 4 and accessory supply capacity with the loads isolated. The panel LED alone cannot confirm a live supply.</details>
-</section></main><footer>Independent community build · Gaggia and GaggiMate are their owners’ marks. <a href="#top">Back to top ↑</a></footer></body></html>
+<html lang="en">
 
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Gaggimate Button Controller · Build guide for GaggiMate Pro</title>
+    <meta name="description"
+        content="Build a three-button ESP32-C6 controller for GaggiMate Pro. Illustrated ElectroCookie layout, parts, firmware, bench checks and interactive wiring checklist.">
+    <link rel="stylesheet" href="milano.css">
+    <script defer src="board.js"></script>
+    <script defer src="guide.js"></script>
+    <script type="module" src="esp-web-tools/install-button.js"></script>
+</head>
+
+<body id="top">
+    <header>
+        <div><b>Front panel controller</b><br>project by <a href="https://github.com/kalendor">kalendor</a></div><a
+            class="source" href="https://github.com/kalendor/Gaggia-Button-Panel">GitHub ↗</a>
+    </header>
+    <nav><a href="#start">Overview</a><a href="#parts">Parts</a><a href="#wiring">Wiring</a><a
+            href="#build">Assembly</a><a href="#install">Flash USB</a><a href="#software">Firmware</a><a
+            href="#test">Testing</a><a href="#check">Checklist</a><a href="#help">Troubleshooting</a></nav>
+    <main>
+        <section class="hero" id="start">
+            <div><small>GaggiMate Pro &nbsp; / &nbsp; XIAO ESP32-C6</small>
+                <h1>Gaggia Switch Mod<span>.</span></h1>
+                <p class="intro">Upgrade your switches to LED lit momentary push buttons. Press once to brew. When
+                    GaggiMate finishes the shot, the panel releases the switch and turns the light off.</p>
+                <a class="btn" href="#parts">Start the build ↓</a> <a class="btn alt" href="#check">Open checklist</a>
+                <a class="btn" href="#install">Flash USB ↓</a>
+            </div>
+            <figure><img src="panel.svg?v=classic" width="360" height="480" style="height:auto;border-radius:16px"
+                    alt="Gaggia Classic with a round Waveshare 1.75 display and three silver buttons, the power ring glowing red">
+                <figcaption>01 &nbsp; Power &emsp; 02 &nbsp; Brew &emsp; 03 &nbsp; Steam</figcaption>
+            </figure>
+        </section>
+        <div class="spec"><b>5.0.2 <small>Firmware</small></b><b>09 <small>PC817C</small></b><b>04 <small>Relay
+                    channels</small></b><b>45 min <small>Auto-off</small></b></div>
+        <section class="split">
+            <div><small>System overview</small>
+                <h2>How it works</h2>
+                <p>The ESP32 controls LED lit momentary switches and keeps track of button states. A second press
+                    releases the function. The LEDs give a visual que of the current machine state.</p>
+                <h3>The Protoboard</h3>
+                <p>The ESP32 is seated into a protoboard, featuring 9 optocouplers, each isolating the GPIO pins of the ESP32. 3
+                    contol the button states (power on/off, brew start/stop and steam on/off) 3 control the LED states and 3 control
+                the relay output states. The relays act as the stock gaggia switches </p>
+                <h3>Feedback travels by Wi-Fi</h3>
+                <p>While powered on, the panel listens to <code>ws://gaggimate.local/ws</code>. It reads temperature,
+                    pressure, standby and process events. After pulling a shot it releases brew button to an inactive state, rather than 
+                    manually turning off the switch. GaggiMate manages heating, pump control and profiles.</p>
+                <p><b>Reference build</b> · Classic E24, GaggiMate Pro 1.10, a Waveshare 1.75″ AMOLED and the D10 panel.
+                    Confirm compatibility before adapting another machine.</p>
+            </div>
+            <figure><img class="phone" src="5-mobile.png"
+                    alt="Milano dashboard preview with auto-off timer, boiler temperature, pressure, power, brew, steam, maintenance and firmware controls">
+                <figcaption>Milano dashboard · simulated readings</figcaption>
+            </figure>
+        </section>
+        <div class="warning"><b>Do not work on this project while plugged into mains voltage.</b> Unplug the machine, remove USB and 
+            DC power and disconnect all relay loads before assembly. Use an isolated, regulated bench supply for tests. Shared ground
+            means the optocouplers do not provide galvanic isolation. Keep mains off the protoboard. </div>
+        <section id="parts"><small>01 / Sourcing</small>
+            <h2>Bill of materials</h2>
+            <p>Quantities cover one D10 panel. Buy through-hole parts and check the physical clearances before
+                soldering. The extra light and display are optional loads.</p><a href="parts.csv" download>Download
+                parts list ↓</a>
+            <div id="bom"></div>
+            <h3>On the bench</h3>
+            <p>Bring a temperature-controlled iron, fine solder, flux, flush cutters, a stripper, magnification, a
+                continuity and DC voltage meter, labels and a current-limited bench supply. Use insulated extensions for
+                long leads. Measure each resistor before fitting it.</p>
+            <p><b>References</b> · <a href="https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/">Seeed pinout</a>
+                · <a href="https://www.amazon.com/dp/B07ZYNWJ1S">ElectroCookie board</a> · <a
+                    href="https://www.farnell.com/datasheets/73758.pdf">PC817 family datasheet</a>. Verify the exact
+                device manufacturer, pinout and current ratings.</p>
+        </section>
+        <section id="wiring"><small>02 / Bench drawings</small>
+            <h2>Read the board</h2>
+            <p>Look at the component side with row 1 at the top and USB at row 30. The solder side is mirrored. Each
+                numbered row has two independent strips, A–E and F–J. Adjacent numbers are separate. Verify the copper
+                with a meter. No cuts are required.</p>
+            <div class="plates"><a href="01-components-symbols.svg" target="_blank"><img src="01-components-symbols.svg"
+                        alt="All nine ICs, passive components, terminals and headers">A &nbsp; Component placement
+                    ↗</a><a href="02-connections-symbols.svg" target="_blank"><img src="02-connections-symbols.svg"
+                        alt="Insulated jumpers and power connections">B &nbsp; Insulated connections ↗</a></div>
+            <p>Open either vector drawing in a new tab to zoom or print. Follow the endpoint labels. Wires crossing a
+                row do not connect to intermediate holes.</p>
+            <h3>Front panel harness</h3>
+            <div class="scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Button</th>
+                            <th>NO → input</th>
+                            <th>LED − → driver</th>
+                            <th>Relay input → driver</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Power</td>
+                            <td>A3 · D0 / GPIO0</td>
+                            <td>J10 · D3 / GPIO21</td>
+                            <td>J17 · D10 / GPIO18 · IN1 + IN4</td>
+                        </tr>
+                        <tr>
+                            <td>Brew</td>
+                            <td>A5 · D1 / GPIO1</td>
+                            <td>J12 · D4 / GPIO22</td>
+                            <td>J19 · D7 / GPIO17 · IN2</td>
+                        </tr>
+                        <tr>
+                            <td>Steam</td>
+                            <td>A7 · D2 / GPIO2</td>
+                            <td>J14 · D5 / GPIO23</td>
+                            <td>J21 · D8 / GPIO19 · IN3</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>The GPIOs connect through the circuits below. <b>Never connect a 5 V relay input or LED supply directly
+                    to a GPIO.</b> D6 and D9 are unused. Hole D10 and the XIAO pin named D10 are different places.</p>
+            <h3>Trace one channel</h3>
+            <p>Select a function to trace all three optocouplers. Each line shows one electrical path. Repeated holes
+                represent the same junction.</p>
+            <div class="tabs" id="channels"><button aria-pressed="true">Power</button><button
+                    aria-pressed="false">Brew</button><button aria-pressed="false">Steam</button></div>
+            <div id="paths" aria-live="polite"></div>
+            <h3>Find a hole</h3><label for="hole">Enter a coordinate such as B23 to see the other holes on its copper
+                strip.</label><br><input id="hole" value="B23" maxlength="3" autocomplete="off">
+            <div id="lookup" aria-live="polite"></div>
+            <a href="holes.csv" download>Download all 300 holes and rail notes ↓</a>
+        </section>
+        <section id="build"><small>03 / Assembly</small>
+            <h2>Build from the rails up</h2>
+            <p>Use the <a href="#check">numbered checklist</a> alongside these steps. Stop at each hold point until the
+                result is verified. Test one driver with your actual LED and the combined IN1 + IN4 load before
+                committing the full board.</p>
+            <ol>
+                <li>
+                    <h3>Map the rails</h3>Mark the left outer rail +5 V and the right outer rail 3.3 V. Both inner rails
+                    are ground. Link only those two grounds with W24. Verify end-to-end continuity along each rail and
+                    isolation between the positive rails. Check any factory power jumpers before fitting them.
+                </li>
+                <li>
+                    <h3>Dry-fit the connectors</h3>Place two seven-pin sockets at D24–D30 and H24–H30. With no power,
+                    align the XIAO facing USB down. Tack a pin per strip, remove the XIAO and finish the joints. Fit the
+                    three blocks at A3/5/7, J10/12/14 and J17/19/21 with the entries facing out. Check the spacing
+                    before forcing any lead.
+                </li>
+                <li>
+                    <h3>Orient the nine optocouplers</h3>Straddle the gap with pin 1 at E on the smaller row number. Pin
+                    2 sits below it. Across the gap, pin 3 sits opposite pin 2 and pin 4 opposite pin 1. Check the dot
+                    on every package before soldering. Dry-fit all adjacent bodies together.
+                </li>
+            </ol>
+            <div id="ics"></div>
+            <ol start="4">
+                <li>
+                    <h3>Build the button inputs</h3>At U1–U3 fit a 680 Ω feed and the reverse protection diode across
+                    pins 1 and 2, stripe toward pin 1. The switch completes the path to ground. Pin 4 has a 10 kΩ
+                    pull-up to 3.3 V, followed by 1 kΩ in series to the input. C1–C3 go from the filtered side to
+                    ground. A press pulls the input low.
+                </li>
+                <li>
+                    <h3>Build the six outputs</h3>At U4–U9 fit 330 Ω from each XIAO output to pin 1. Fit 47 kΩ across
+                    pins 1 and 2. Ground pins 2 and 3. Fit R22–R24 from the relay collectors to 5 V only. A HIGH from
+                    the XIAO makes the collector pull LOW. Remove any old direct-drive pull-downs.
+                </li>
+                <li>
+                    <h3>Feed both capacitor pairs</h3>Jumper C9 to 5 V. A9 holds C4 positive and B9 holds C5. Jumper C23
+                    to 3.3 V. A23 holds C6 positive and B23 holds C7. Connect all four other leads to ground. The
+                    electrolytic stripe marks negative. The ceramics can face either way.
+                </li>
+                <li>
+                    <h3>Run the insulated jumpers</h3>Work through W01–W24. A30 feeds the XIAO from 5 V, A29 is ground,
+                    and A28 supplies the 3.3 V rail from the XIAO. Use a separate free rail hole for each landing.
+                    Inspect each joint from the mirrored side. Check for shorts with all power removed.
+                </li>
+            </ol>
+            <details>
+                <summary>All 34 passive components and both endpoints</summary>
+                <div id="passives"></div>
+            </details>
+            <details>
+                <summary>All 24 insulated jumpers</summary>
+                <div id="jumpers"></div>
+            </details>
+            <ol start="8">
+                <li>
+                    <h3>Separate the switch and lamp wiring</h3>With the button disconnected, find the pair that closes
+                    only when pressed. Run its common to ground and NO to the A terminal. Each rated, current-limited
+                    LED gets +5 V from the left outer rail. Its individual negative returns to the matching J terminal.
+                    Remove old ties between LED− and switch ground. Buttons with an internally shared negative need a
+                    different driver.
+                </li>
+                <li>
+                    <h3>Connect the relay logic</h3>With power removed, set all four selectors to LOW. Use the module’s
+                    documented 5 V and ground arrangement. Split J17 to IN1 and IN4 using a suitable splice. Connect J19
+                    to IN2 and J21 to IN3. Leave every COM, NO and NC load terminal disconnected for bench work.
+                </li>
+            </ol>
+            <details>
+                <summary>All 20 external harness connections</summary>
+                <div id="external"></div>
+            </details>
+        </section>
+        <section id="install"><small>USB installer · Firmware 5.0.2</small>
+            <h2>Flash your XIAO</h2>
+            <p>Install the nine-optocoupler D10 firmware directly from desktop Chrome or Edge. No IDE or downloads
+                required. Use a computer with a USB-C data cable.</p>
+            <div class="warning"><b>Only select the Seeed Studio XIAO ESP32-C6.</b> Unplug the machine and remove the
+                XIAO from its socket. Connect the loose board to USB alone. Flashing replaces the selected board’s
+                firmware. Erasing also deletes saved settings. The installer can detect the chip family but cannot
+                identify your wiring.</div>
+            <ol>
+                <li>Close serial monitors and other flashing tabs. Click <b>Connect via USB</b> and choose the port that
+                    appeared when you connected the XIAO.</li>
+                <li>Choose <b>Install Gaggia Button Panel</b>. For a new or repurposed board, select erase if offered
+                    and confirm. Wait for completion without unplugging.</li>
+                <li>For physical controls only, skip Wi-Fi. Otherwise choose a trusted 2.4 GHz network and enter its
+                    password over USB. The XIAO saves it locally. The dashboard and updates have <b>no login</b>.
+                    Restrict access to trusted devices.</li>
+                <li>With Wi-Fi enabled, open <code>http://gaggia.local</code> or the IP shown by the installer. Check
+                    version 5.0.2. Disconnect USB before returning to the <a href="#test">bench tests</a>.</li>
+            </ol>
+            <esp-web-install-button manifest="flash/manifest.json">
+                <button slot="activate">Connect via USB</button>
+                <span slot="unsupported">Use desktop Chrome or Edge with Web Serial, or follow the PlatformIO
+                    instructions below.</span>
+                <span slot="not-allowed">Open this page over HTTPS to use the installer.</span>
+            </esp-web-install-button>
+            <p id="loading">Loading USB installer… If it stays unavailable, use the manual build below.</p>
+            <p><small>XIAO ESP32-C6 only · 4 MB · D10 / D7 / D8</small></p>
+            <details>
+                <summary>Port missing or installation interrupted?</summary>
+                <p>Try a data cable and a direct computer port. Hold BOOT while connecting the loose XIAO, release BOOT
+                    and select its port again. After flashing in download mode, press RESET and reconnect to configure
+                    Wi-Fi. If a port is busy, close other tabs and serial monitors.</p>
+            </details>
+            <details>
+                <summary>Change Wi-Fi or restore a private build</summary>
+                <p>Reconnect the detached board by USB and use the Wi-Fi option without reinstalling. USB provisioning
+                    is available on the public build with machine power off. A private build with compiled credentials
+                    uses those instead. Reinstalling a public image cannot recover settings compiled into a previous
+                    private image.</p>
+            </details>
+            <p>Powered by <a href="https://esphome.github.io/esp-web-tools/">ESP Web Tools</a> 10.5.2 and <a
+                    href="https://www.improv-wifi.com/serial/">Improv Serial</a>.</p>
+            <p><b>Hardware tested.</b> The project maintainer successfully installed firmware 5.0 through the browser
+                and connected the XIAO ESP32-C6 to Wi-Fi using the installer.</p>
+        </section>
+        <section id="software"><small>04 / Firmware 5.0.2</small>
+            <h2>Manual build with PlatformIO</h2>
+            <p><a class="btn"
+                    href="https://github.com/kalendor/Gaggia-Button-Panel/archive/refs/heads/main.zip">Download source
+                    ZIP ↓</a></p>
+            <ol>
+                <li>Install <a href="https://platformio.org/install/ide?install=vscode">PlatformIO for VS Code</a>.
+                    Extract the ZIP and open the folder containing <code>platformio.ini</code>. Keep the included
+                    libraries and the default OTA partition layout.</li>
+                <li>For physical controls only, leave the defaults. To enable Wi-Fi, create
+                    <code>ButtonPanelESP32C6/wifi_private.h</code> with the following two lines. Use your own network
+                    values. Keep the file and compiled images private.
+                </li>
+            </ol>
+            <pre>constexpr char WIFI_SSID[] = "YOUR_WIFI_NAME";
+constexpr char WIFI_PASSWORD[] = "YOUR_WIFI_PASSWORD";</pre>
+            <div class="warning"><b>Trusted networks only.</b> Version 5.0 has no login. Anyone who can reach the panel
+                may operate the machine or install firmware. Keep it off public networks, restrict access to trusted
+                devices and never forward its port to the internet. The web installer uses USB only after you select a
+                port.</div>
+            <ol start="3">
+                <li>Remove the XIAO from the unpowered board. Connect it alone by USB-C data cable. In PlatformIO select
+                    <code>seeed_xiao_esp32c6</code>, then Build and Upload. Or use these commands in the PlatformIO
+                    terminal with only the target board attached.
+                </li>
+            </ol>
+            <pre>pio run -e seeed_xiao_esp32c6
+pio run -e seeed_xiao_esp32c6 -t upload</pre>
+            <ol start="4">
+                <li>Use the serial monitor at 115200 baud. If configured, open <code>http://gaggia.local</code> on the
+                    same LAN or use the panel’s IP. Check the version at the bottom. Disconnect USB before fitting the
+                    XIAO. The separate GaggiMate host is <code>gaggimate.local</code>, defined in
+                    <code>telemetry.h</code>.
+                </li>
+            </ol>
+            <h3>Later updates over Wi-Fi</h3>
+            <p>From firmware 5.0.1 onward, open Firmware update on <code>http://gaggia.local</code> and choose <b>Check
+                    for updates</b>. Turn machine power off but leave the panel powered. If a newer release is offered,
+                choose <b>Download and install</b> and confirm. Keep the browser open and on the local network. It
+                fetches the application over HTTPS and sends it to the panel, which checks the SHA-256 digest before
+                committing the update. Verify the version after restart. Use USB for recovery or to upgrade an older
+                public 5.0 panel.</p>
+        </section>
+        <section id="test"><small>05 / Commissioning</small>
+            <h2>Test before installation</h2>
+            <p>Keep the machine unplugged and the relay contacts empty. Remove power before changing connections. Make
+                continuity checks only on an unpowered board.</p>
+            <ol>
+                <li><b>XIAO removed.</b> Check rail isolation, diode bands and capacitor polarity. Apply regulated 5 V
+                    only. Verify A30 against ground, no 5 V on A28 and all four relays released. Stop on unexpected heat
+                    or current.</li>
+                <li><b>XIAO installed.</b> Disconnect the supply, allow discharge and insert the programmed board.
+                    Restore DC only. Verify approximately 3.3 V at A28 and B23. Check J30, J29 and J28 for about 3.3 V
+                    released and near zero held.</li>
+                <li><b>Power test.</b> Press power once. Expect the power LED and channels 1 and 4 together. Measure
+                    both inputs against ground. Confirm they meet the module’s LOW specification simultaneously. Confirm
+                    release and HIGH on the second press. If one chatters or fails, stop and re-evaluate the combined
+                    sink current.</li>
+                <li><b>Function test.</b> With power enabled, toggle brew and steam individually. Check channels 2 and
+                    3, matching LEDs and mutual exclusion. Press power off during each test. All channels must release.
+                    Repeat cold starts and resets with loads disconnected. Any unexpected activation is a failed test.
+                </li>
+                <li><b>Installation review.</b> A qualified technician should verify clearances, supply headroom
+                    including screen and light, heat, strain relief and existing load wiring before connection. Mount
+                    the board on insulating supports. Keep the panel supply available when switched loads are off.</li>
+                <li><b>Supervised first shot.</b> With the machine assembled, filled and ready, verify manual stop
+                    first. Run a known profile and watch for shot-end release. Stop manually if the expected feedback is
+                    missing. Record results in the checklist.</li>
+            </ol>
+            <h3>What the timers actually do</h3>
+            <p>Steam releases after 7 minutes. Brew has a 120-second ceiling. After active brewing has been observed, 10
+                seconds without valid feedback releases it. Fresh inactive reports can also end a failed start after 10
+                seconds. Without any initial telemetry the full 120 seconds can elapse. Always supervise the shot.</p>
+            <p>Maintenance pauses the panel’s 45-minute inactivity shutdown. Exiting restarts that countdown. Steam and
+                brew limits still apply. GaggiMate standby is independent. For optional Alexa power control, discover
+                the device named “Gaggia” on a compatible local Echo network.</p>
+        </section>
+        <section id="check"><small>06 / Workbench</small>
+            <h2>Build checklist</h2>
+            <p>Work in order. A hold point means stop until the check passes. Progress stays in this browser on this
+                device. Export a copy before clearing browser data.</p>
+            <div id="tools"><b id="count" aria-live="polite"></b><progress id="progress" max="248" value="0"></progress>
+                <select aria-label="Build stage" id="stage">
+                    <option value="">All stages</option>
+                </select> <input type="search" id="query" placeholder="Search J17, R22, W24…" aria-label="Search steps">
+                <label><input id="hide" type="checkbox"> Hide done</label> <button id="export">Export CSV</button>
+            </div>
+            <div id="list"></div>
+        </section>
+        <section id="help"><small>07 / Fault finding</small>
+            <h2>Troubleshooting</h2>
+            <details>
+                <summary>Web control works, but a physical button does nothing</summary>On the isolated bench, compare
+                the affected input with a working channel. Check NO continuity, switch ground, the 680 Ω feed, diode
+                direction, pin 3 ground and the 3.3 V pull-up. A stuck-low input with the NO wire removed suggests a
+                local short or failed component.
+            </details>
+            <details>
+                <summary>An LED stays on</summary>Check for a shared LED negative or a grounded collector. J10/J12/J14
+                sink current. Only LED+ receives 5 V. Check the switch and LED terminals independently with the button
+                disconnected.
+            </details>
+            <details>
+                <summary>The tank light flashes on reset</summary>Disconnect the loads before further tests. Verify D10
+                at A27, both 47 kΩ and 10 kΩ paths on U7, LOW selectors and no remaining direct GPIO wiring. Firmware
+                cannot guarantee hardware behavior before boot.
+            </details>
+            <details>
+                <summary>The panel connects, but readings are blank</summary>“Connected” refers to the browser reaching
+                the XIAO. Check the separate GaggiMate host, local name resolution and controller link. Stale readings
+                disappear after about five seconds. Wake GaggiMate if it reports standby.
+            </details>
+            <details>
+                <summary>The screen sleeps while the power LED stays on</summary>Check the independent GaggiMate standby
+                setting. If the light and display both lose power, check channel 4 and accessory supply capacity with
+                the loads isolated. The panel LED alone cannot confirm a live supply.
+            </details>
+        </section>
+    </main>
+    <footer>Independent community build · Gaggia and GaggiMate are their owners’ marks. <a href="#top">Back to top ↑</a>
+    </footer>
+</body>
+
+</html>
