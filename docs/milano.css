@@ -41,3 +41,4 @@ body{font-size:16px}header{gap:10px;font-size:12px}header b{font-size:15px}heade
 td,th{padding:8px;font-size:14px}td{min-width:95px}h3{font-size:22px}.warning{padding:16px}ol{padding-left:22px}#tools select,#query{width:100%}footer{font-size:12px}
 }
 @media print{nav,.btn,#tools button,.tabs{display:none}body{width:100%;font-size:11pt;background:white}section{padding:12px 0}tr,.step,figure{break-inside:avoid}.plates{display:block}.plates img{max-height:85vh}}
+esp-web-install-button:not(:defined),esp-web-install-button:defined + #loading{display:none}esp-web-install-button button{padding:17px 32px;font-size:18px}

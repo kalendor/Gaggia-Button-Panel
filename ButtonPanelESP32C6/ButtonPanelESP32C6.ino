@@ -14,6 +14,7 @@
 #include <atomic>
 #include "telemetry.h"
 #include "config.h"
+#include "usb_setup.h"
 #include "web_page.h"
 
 #if !defined(ARDUINO_XIAO_ESP32C6)
@@ -312,7 +313,7 @@ void finishFirmware() {
 
 
 void setupNetwork() {
-  if (!strlen(WIFI_SSID)) {
+  if (!*WIFI_SSID && !*PanelUSB::saved.ssid) {
     Serial.println("Wi-Fi disabled: configure SSID.");
     return;
   }
@@ -398,7 +399,8 @@ void setupNetwork() {
   WiFi.setHostname(HOSTNAME);
   WiFi.setAutoReconnect(true);
   WiFi.setSleep(false);
-  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+  if (*WIFI_SSID) WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+  else if (WiFi.status()!=WL_CONNECTED) WiFi.begin(PanelUSB::saved.ssid,PanelUSB::saved.pass);
   lastReconnect = millis();
   networkReady = true;
   server.begin();
@@ -424,6 +426,8 @@ void setup() {
   pinMode(14, OUTPUT);
   digitalWrite(14, EXTERNAL_ANTENNA ? HIGH : LOW);
   updateOutputs();
+  WiFi.persistent(false);
+  PanelUSB::load();
   setupNetwork();
   if (networkReady) xTaskCreate(telemetryTask, "telemetry", 8192, nullptr, 1, nullptr);
 }
@@ -432,6 +436,11 @@ void loop() {
   if (rebootPending && millis() - rebootAt >= 1500) ESP.restart();
   if (updateLocked && !rebootPending && millis() - uploadTouched >= 30000) releaseUpdateLock();
   serviceControls();
+  PanelUSB::service(powerState || updateLocked);
+  if (!networkReady && *PanelUSB::saved.ssid) {
+    setupNetwork();
+    xTaskCreate(telemetryTask, "telemetry", 8192, nullptr, 1, nullptr);
+  }
   if (networkReady) {
 
     if (WiFi.status() == WL_CONNECTED) {
@@ -449,7 +458,7 @@ void loop() {
     } else {
       alexaConnected = false;
       if (mdnsReady) { MDNS.end(); mdnsReady = false; }
-      if (millis()-lastReconnect >= 30000) { lastReconnect = millis(); WiFi.reconnect(); }
+      if (!PanelUSB::joining && millis()-lastReconnect >= 30000) { lastReconnect = millis(); WiFi.reconnect(); }
 
     }
   }
