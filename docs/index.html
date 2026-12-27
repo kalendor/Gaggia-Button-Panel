@@ -44,11 +44,11 @@
                 or off with the smartly designed web ui which lets you monitor temp and brew readiness. Pre-heat your espresso machine
                  and be ready to brew before you get out of bed. The maintenance function prevents Pulsante from prematurely turning your machine
                  off during descale cycles.</p>
-                <h3>The Protoboard</h3>
-                <p>The ESP32 is seated into a protoboard, featuring 9 optocouplers, each isolating the GPIO pins of the ESP32. 3
+                <h3>The Pulsante Controller board</h3>
+                <p>At it's heart, the Pulsante Controller is a protoboard featuring 9 optocouplers, each isolating the GPIO pins of the ESP32.  3
                     contol the button states (power on/off, brew start/stop and steam on/off) 3 control the LED states and 3 control
                 the relay output states. The relays act as the stock gaggia switches.</p>
-                <h3>The ESP32 works with the Gaggimate board</h3>
+                <h3>Pulsante's Smart Functions</h3>
                 <p>While powered on, the panel listens to <code>ws://gaggimate.local/ws</code>. It reads temperature,
                     pressure, standby and process events. After pulling a shot it releases brew button to an inactive state, rather than 
                     manually turning off the switch. GaggiMate manages heating, pump control and profiles.</p>
