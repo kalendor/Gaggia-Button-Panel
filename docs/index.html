@@ -107,9 +107,8 @@
                 row do not connect to intermediate holes.</p>
             <h3>Front panel harness</h3>
             <p><b>Ten wires return to Pulsante.</b> Each button has three individual leads (NO signal, LED+ and LED−).
-                Join the three switch commons at the panel and run one shared ground wire back to GND.
-                Each press connects only its own NO signal to that ground.</p>
-            <p>Feed each LED+ from the 5 V rail. Keep the three LED− returns separate at J10 (power), J12 (brew)
+                Jumper the three NO push button switch commons together and run one shared ground wire back to GND.</p>
+            <p>Feed each LED+ from the 5 V rail. Keep the three LED−  (GND) separate, connecting at J10 (power), J12 (brew)
                 and J14 (steam). Connecting them directly to ground would bypass their individual drivers.</p>
             <div class="scroll">
                 <table>
@@ -151,8 +150,9 @@
             <div class="tabs" id="channels"><button aria-pressed="true">Power</button><button
                     aria-pressed="false">Brew</button><button aria-pressed="false">Steam</button></div>
             <div id="paths" aria-live="polite"></div>
-            <h3>Find a hole</h3><label for="hole">Enter a coordinate such as B23 to see the other holes on its copper
-                strip.</label><br><input id="hole" value="B23" maxlength="3" autocomplete="off">
+            <h3>Electrocookie Board Connections</h3><label for="hole">Enter a coordinate such as B23 to see it's termination point.
+
+            </label><br><input id="hole" value="B23" maxlength="3" autocomplete="off">
             <div id="lookup" aria-live="polite"></div>
             <a href="holes.csv" download>Download all 300 holes and rail notes ↓</a>
         </section>
