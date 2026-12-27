@@ -65,10 +65,11 @@
             DC power and disconnect all relay loads before assembly. Use an isolated, regulated bench supply for tests. Shared ground
             means the optocouplers do not provide galvanic isolation. Keep mains off the protoboard. </div>
         <section id="power-path">
-            <small>System overview · Classic E24 reference build</small>
+            <small>System overview · Gaggia Classic reference build</small>
             <h2>Two solid-state relays, two jobs</h2>
-            <p>The complete machine uses two solid-state relays (SSRs) in addition to Pulsante’s four-channel relay module.
-                If your GaggiMate already has a suitable boiler SSR, only the system power SSR is an additional part.</p>
+            <p>The complete machine leverages two solid-state relays (SSRs) in addition to a four-channel relay module.
+                The GaggiMate kit already comes with a boiler SSR. When the power button is pressed, The second SSR send power to the 
+            Gaggimate board and powers up the espresso machine.</p>
             <h3>1 · Pulsante switches system power</h3>
             <div class="trace">Power button → A3 → U1 → ESP32 D0<br>ESP32 D10 → U7 → J17 → relay CH1 → SSR 1 control input</div>
             <p>Pressing the button closes its normally open contact to switch ground. The ESP32 toggles the power output.
@@ -317,32 +318,7 @@ pio run -e seeed_xiao_esp32c6 -t upload</pre>
                 committing the update. Verify the version after restart. Use USB for recovery or to upgrade an older
                 public 5.0 panel.</p>
         </section>
-        <section id="test"><small>05 / Commissioning</small>
-            <h2>Test before installation</h2>
-            <p>Keep the machine unplugged and the relay contacts empty. Remove power before changing connections. Make
-                continuity checks only on an unpowered board.</p>
-            <ol>
-                <li><b>XIAO removed.</b> Check rail isolation, diode bands and capacitor polarity. Apply regulated 5 V
-                    only. Verify A30 against ground, no 5 V on A28 and all four relays released. Stop on unexpected heat
-                    or current.</li>
-                <li><b>XIAO installed.</b> Disconnect the supply, allow discharge and insert the programmed board.
-                    Restore DC only. Verify approximately 3.3 V at A28 and B23. Check J30, J29 and J28 for about 3.3 V
-                    released and near zero held.</li>
-                <li><b>Power test.</b> Press power once. Expect the power LED and channels 1 and 4 together. Measure
-                    both inputs against ground. Confirm they meet the module’s LOW specification simultaneously. Confirm
-                    release and HIGH on the second press. If one chatters or fails, stop and re-evaluate the combined
-                    sink current.</li>
-                <li><b>Function test.</b> With power enabled, toggle brew and steam individually. Check channels 2 and
-                    3, matching LEDs and mutual exclusion. Press power off during each test. All channels must release.
-                    Repeat cold starts and resets with loads disconnected. Any unexpected activation is a failed test.
-                </li>
-                <li><b>Installation review.</b> A qualified technician should verify clearances, supply headroom
-                    including screen and light, heat, strain relief and existing load wiring before connection. Mount
-                    the board on insulating supports. Keep the panel supply available when switched loads are off.</li>
-                <li><b>Supervised first shot.</b> With the machine assembled, filled and ready, verify manual stop
-                    first. Run a known profile and watch for shot-end release. Stop manually if the expected feedback is
-                    missing. Record results in the checklist.</li>
-            </ol>
+        
             <h3>What the timers actually do</h3>
             <p>Steam releases after 7 minutes. Brew has a 120-second ceiling. After active brewing has been observed, 10
                 seconds without valid feedback releases it. Fresh inactive reports can also end a failed start after 10
