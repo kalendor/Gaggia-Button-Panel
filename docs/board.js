@@ -1721,7 +1721,7 @@ const board = {
    201,
    "08 External wiring",
    "E01",
-   "External regulated 5V +",
+   "Meanwell Power Supply 5V +",
    "L+ / 5V rail",
    "Connect DC positive with power OFF. Keep mains supply off this board. Route and label now; leave external supply and loads disconnected until the test steps."
   ],
@@ -1729,7 +1729,7 @@ const board = {
    202,
    "08 External wiring",
    "E02",
-   "External regulated 5V −",
+   "Meanwell Power Supply 5V −",
    "L− / GND rail",
    "Connect DC return with power OFF. Route and label now; leave external supply and loads disconnected until the test steps."
   ],
