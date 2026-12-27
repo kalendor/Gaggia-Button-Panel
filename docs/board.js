@@ -31,11 +31,6 @@ const board = {
    "5 V, LOW trigger, compatible input current and rated contacts"
   ],
   [
-   1,
-   "External regulated 5 V supply",
-   "Reference 3 A. Size for actual peak current and enclosure temperature."
-  ],
-  [
    3,
    "Three-way screw terminal",
    "5.08 mm pitch, TB1–TB3"
@@ -66,9 +61,9 @@ const board = {
    "Insulated wire, heat shrink, rated splices, standoffs, labels"
   ],
   [
-   "Optional",
-   "Accessory loads",
-   "5 V display and tank light with suitable current limiting and supply budget"
+   1,
+   "Power supply",
+   "Mean Well RS-15-5 · 5 V DC, 3 A, 15 W. Mount off the protoboard."
   ],
   [
    3,
