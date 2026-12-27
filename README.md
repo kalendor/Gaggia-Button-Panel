@@ -8,7 +8,7 @@ A three-button controller for a Gaggia Classic Pro with GaggiMate Pro. A Seeed S
 
 ## Before building
 
-This is an over built, over complicated ESP32 project that allows you to swap the stock rocker switches for 22mm LED lit momentary push buttons. I'm sure there are a hundred easier ways to make accomplish this, but this is how I did it.
+This is an over built, over complicated ESP32 project that allows you to swap the stock rocker switches for 22mm LED lit momentary push buttons. I'm sure there are a hundred easier ways to accomplish this, but this is how I did it.
 
 ## Firmware
 
