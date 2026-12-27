@@ -39,10 +39,12 @@
                 <section class="split">
             <div><small>System overview</small>
                 <h2>How it works</h2>
-                <p>The ESP32 controls LED lit momentary switches and keeps track of button states. A second press
-                    releases the function. The LEDs give a visual cue of the current machine state. Easily turn your Gaggia on
+                <p>The Pulsante button controller allows you to swap out the stock rocker switches on your Gaggia Classic Pro and replace
+                    them with momentary LED lit push buttons.  The LEDs give a visual cue of the current machine state. Easily turn your Gaggia on
                 or off with the smartly designed web ui which lets you monitor temp and brew readiness. Pre-heat your espresso machine
-                 and be ready to brew before you get out of bed!</p>
+                 and be ready to brew before you get out of bed. The maintenance function prevents Pulsante from prematurely turning your machine
+                 off during descale cycles.
+                prematurely turning your machine off.</p>
                 <h3>The Protoboard</h3>
                 <p>The ESP32 is seated into a protoboard, featuring 9 optocouplers, each isolating the GPIO pins of the ESP32. 3
                     contol the button states (power on/off, brew start/stop and steam on/off) 3 control the LED states and 3 control
