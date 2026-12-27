@@ -2,7 +2,7 @@
 
 A three-button controller for a Gaggia Classic Pro with GaggiMate Pro. A Seeed Studio XIAO ESP32-C6 latches the switches through relays and reads GaggiMate status over a local WebSocket to release brew after a shot.
 
-**[Open the illustrated build guide](https://kalendor.github.io/Gaggia-Button-Panel/)** · [Parts (PDF)](docs/Gaggia-Parts-List.pdf) · [Placement](docs/01-components-symbols.svg) · [Jumpers](docs/02-connections-symbols.svg) · [Hole map (PDF)](docs/Pulsante-Hole-Map.pdf)
+**[Open the illustrated build guide](https://kalendor.github.io/Gaggia-Button-Panel/)** · [Parts (PDF)](docs/Gaggia-Parts-List.pdf) · [Placement](docs/01-components-symbols.svg) · [Jumpers](docs/02-connections-symbols.svg) · [Hole map (Excel)](docs/Pulsante-Hole-Map.xlsx)
 
 ![Gaggia Classic front panel](docs/panel.svg)
 
