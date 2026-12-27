@@ -8,7 +8,7 @@
     <meta name="description"
         content="Build Pulsante, a three-button ESP32-C6 controller for GaggiMate Pro. Illustrated ElectroCookie layout, parts, firmware, bench checks and interactive wiring checklist.">
     <link rel="stylesheet" href="milano.css">
-    <script defer src="board.js"></script>
+    <script defer src="board.js?v=two-ssrs"></script>
     <script defer src="guide.js"></script>
     <script type="module" src="esp-web-tools/install-button.js"></script>
 </head>
@@ -44,10 +44,11 @@
                 or off with the smartly designed web ui which lets you monitor temp and brew readiness. Pre-heat your espresso machine
                  and be ready to brew before you get out of bed. The maintenance function prevents Pulsante from prematurely turning your machine
                  off during descale cycles.</p>
-                <h3>The Pulsante Controller board</h3>
-                <p>At it's heart, the Pulsante Controller is a protoboard featuring 9 optocouplers, each isolating the GPIO pins of the ESP32.  3
-                    contol the button states (power on/off, brew start/stop and steam on/off) 3 control the LED states and 3 control
-                the relay output states. The relays act as the stock gaggia switches.</p>
+                <h3>The Pulsante controller board</h3>
+                <p>Nine PC817C optocouplers buffer the ESP32 pins. Three read the switches, three control the illuminated rings
+                    and three drive the four-channel relay module. A momentary press toggles a state that the ESP32 holds
+                    after the switch opens again.</p>
+                <p><a href="#power-path">See how the two solid-state relays work ↓</a></p>
                 <h3>Pulsante's Smart Functions</h3>
                 <p>While powered on, the panel listens to <code>ws://gaggimate.local/ws</code>. It reads temperature,
                     pressure, standby and process events. After pulling a shot it releases brew button to an inactive state, rather than 
@@ -63,10 +64,28 @@
         <div class="warning"><b>Do not work on this project while plugged into mains voltage.</b> Unplug the machine, remove USB and 
             DC power and disconnect all relay loads before assembly. Use an isolated, regulated bench supply for tests. Shared ground
             means the optocouplers do not provide galvanic isolation. Keep mains off the protoboard. </div>
+        <section id="power-path">
+            <small>System overview · Classic E24 reference build</small>
+            <h2>Two solid-state relays, two jobs</h2>
+            <p>The complete machine uses two solid-state relays (SSRs) in addition to Pulsante’s four-channel relay module.
+                If your GaggiMate already has a suitable boiler SSR, only the system power SSR is an additional part.</p>
+            <h3>1 · Pulsante switches system power</h3>
+            <div class="trace">Power button → A3 → U1 → ESP32 D0<br>ESP32 D10 → U7 → J17 → relay CH1 → SSR 1 control input</div>
+            <p>Pressing the button closes its normally open contact to switch ground. The ESP32 toggles the power output.
+                Channel 1 activates the low-voltage input of SSR 1, which switches the mains feed to GaggiMate.
+                Channel 4 follows the same command for the tank light and screen. Pulsante stays powered so it can detect the next press.</p>
+            <h3>2 · GaggiMate regulates the boiler</h3>
+            <div class="trace">Temperature feedback → GaggiMate heater control → SSR 2 → boiler heater</div>
+            <p>GaggiMate cycles the boiler heater through SSR 2 to regulate temperature. The heater can cycle while system power stays on.
+                Relay channel 2 only emulates the brew switch. It does not drive SSR 2.</p>
+            <p><b>Functional overview only.</b> Have a qualified technician verify
+                both SSRs against the actual control signals, mains loads, heat dissipation and protective devices.
+                See the <a href="https://docs.gaggimate.eu/docs/wiring/">GaggiMate heater wiring reference</a>.</p>
+        </section>
         <section id="parts"><small>01 / Sourcing</small>
             <h2>Bill of materials</h2>
             <p>Quantities cover one Pulsante panel. Buy through-hole parts and check the physical clearances before
-                soldering. The extra light and display are optional loads.</p><a href="Gaggia-Parts-List.pdf" download>Download
+                soldering. The extra light and display are optional loads.</p><a href="Gaggia-Parts-List.pdf?v=two-ssrs" download>Download
                 parts list (PDF) ↓</a>
             <div id="bom"></div>
             <p><b>References</b> · <a href="https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/">Seeed pinout</a>

@@ -47,8 +47,18 @@ const board = {
   ],
   [
    1,
-   "Existing machine interface",
-   "GaggiMate Pro with verified switch harness and power SSR"
+   "GaggiMate Pro",
+   "Existing controller and verified switch harness"
+  ],
+  [
+   1,
+   "SSR 1 · System power",
+   "Pulsante relay CH1 controls this SSR. It switches the AC feed to GaggiMate."
+  ],
+  [
+   1,
+   "SSR 2 · Boiler heater",
+   "GaggiMate controls heater power. Count the existing heater SSR if fitted."
   ],
   [
    "Set",
@@ -310,7 +320,7 @@ const board = {
    "Miscellaneous",
    "ElectroCookie board, insulated wire, sleeves, labels, strain relief",
    "",
-   "Identify and set aside Miscellaneous. Verify value/type before installation; do not rely on colors in the illustration."
+   "Identify and set aside Miscellaneous. Verify value/type before installation; do not rely on colors in the illustration. Confirm two separate SSRs for the complete machine. CH1 controls the system power SSR. GaggiMate controls the boiler SSR."
   ],
   [
    26,
@@ -1830,7 +1840,7 @@ const board = {
    "E15",
    "TB3 / J17",
    "Relay module IN1",
-   "Power control. U7 collector serves both IN1 and IN4. Route and label now; leave external supply and loads disconnected until the test steps."
+   "CH1 controls the low-voltage input of the system power SSR. U7 also drives IN4 for accessories. Leave the contact side disconnected on the bench."
   ],
   [
    216,
