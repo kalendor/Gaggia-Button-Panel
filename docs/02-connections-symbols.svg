@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="3750" height="3630" viewBox="0 0 3750 3630">
 <rect width="100%" height="100%" fill="#ffffff"/>
-<text x="65" y="70" font-family="Arial" font-size="48" fill="#172b43" font-weight="bold">Every insulated connection • nine-PC817C / D10 board</text>
+<text x="65" y="70" font-family="Arial" font-size="48" fill="#172b43" font-weight="bold">Every insulated connection • nine-PC817C / Pulsante board</text>
 <text x="65" y="120" font-family="Arial" font-size="28" fill="#172b43" font-weight="normal">Matching component symbols beside every component path. Not physical wire routing. Use the white-board drawing to locate holes. All power OFF while wiring.</text>
 <text x="65" y="165" font-family="Arial" font-size="28" fill="#172b43" font-weight="normal">A–E share copper within each row; F–J share copper within each row. Do not solder a wire to intermediate holes.</text>
 <text x="65" y="210" font-family="Arial" font-size="28" fill="#172b43" font-weight="normal">Rails: left outer = 5V (red) • left inner = GND • right inner = GND • right outer = 3V3 (amber)</text>

@@ -4,9 +4,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Gaggimate Button Controller · Build guide for GaggiMate Pro</title>
+    <title>Pulsante · Build guide for GaggiMate Pro</title>
     <meta name="description"
-        content="Build a three-button ESP32-C6 controller for GaggiMate Pro. Illustrated ElectroCookie layout, parts, firmware, bench checks and interactive wiring checklist.">
+        content="Build Pulsante, a three-button ESP32-C6 controller for GaggiMate Pro. Illustrated ElectroCookie layout, parts, firmware, bench checks and interactive wiring checklist.">
     <link rel="stylesheet" href="milano.css">
     <script defer src="board.js"></script>
     <script defer src="guide.js"></script>
@@ -15,7 +15,7 @@
 
 <body id="top">
     <header>
-        <div><b>Front panel controller</b><br>project by <a href="https://github.com/kalendor">kalendor</a></div><a
+        <div><b>Pulsante</b><br>project by <a href="https://github.com/kalendor">kalendor</a></div><a
             class="source" href="https://github.com/kalendor/Gaggia-Button-Panel">GitHub ↗</a>
     </header>
     <nav><a href="#start">Overview</a><a href="#parts">Parts</a><a href="#wiring">Wiring</a><a
@@ -24,7 +24,7 @@
     <main>
         <section class="hero" id="start">
             <div><small>GaggiMate Pro &nbsp; / &nbsp; XIAO ESP32-C6</small>
-                <h1>Gaggia Switch Mod<span>.</span></h1>
+                <h1>Pulsante<span>.</span></h1>
                 <p class="intro">Upgrade your switches to LED lit momentary push buttons. Press once to brew. When
                     GaggiMate finishes the shot, the panel releases the switch and turns the light off.</p>
                 <a class="btn" href="#parts">Start the build ↓</a> <a class="btn alt" href="#check">Open checklist</a>
@@ -50,7 +50,7 @@
                 <p>While powered on, the panel listens to <code>ws://gaggimate.local/ws</code>. It reads temperature,
                     pressure, standby and process events. After pulling a shot it releases brew button to an inactive state, rather than 
                     manually turning off the switch. GaggiMate manages heating, pump control and profiles.</p>
-                <p><b>Reference build</b> · Classic E24, GaggiMate Pro 1.10, a Waveshare 1.75″ AMOLED and the D10 panel.
+                <p><b>Reference build</b> · Classic E24, GaggiMate Pro 1.10, a Waveshare 1.75″ AMOLED and the Pulsante panel.
                     Confirm compatibility before adapting another machine.</p>
             </div>
             <figure><img class="phone" src="5-mobile.png"
@@ -63,7 +63,7 @@
             means the optocouplers do not provide galvanic isolation. Keep mains off the protoboard. </div>
         <section id="parts"><small>01 / Sourcing</small>
             <h2>Bill of materials</h2>
-            <p>Quantities cover one D10 panel. Buy through-hole parts and check the physical clearances before
+            <p>Quantities cover one Pulsante panel. Buy through-hole parts and check the physical clearances before
                 soldering. The extra light and display are optional loads.</p><a href="Gaggia-Parts-List.pdf" download>Download
                 parts list (PDF) ↓</a>
             <div id="bom"></div>
@@ -205,7 +205,7 @@
         </section>
         <section id="install"><small>USB installer · Firmware 5.0.2</small>
             <h2>Flash your XIAO</h2>
-            <p>Install the nine-optocoupler D10 firmware directly from desktop Chrome or Edge. No IDE or downloads
+            <p>Install the Pulsante firmware for the nine-optocoupler board directly from desktop Chrome or Edge. No IDE or downloads
                 required. Use a computer with a USB-C data cable.</p>
             <div class="warning"><b>Only select the Seeed Studio XIAO ESP32-C6.</b> Unplug the machine and remove the
                 XIAO from its socket. Connect the loose board to USB alone. Flashing replaces the selected board’s

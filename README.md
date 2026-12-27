@@ -1,4 +1,4 @@
-# Gaggia front panel controller · 5.0
+# Pulsante · Gaggia front panel controller
 
 A three-button controller for a Gaggia Classic Pro with GaggiMate Pro. A Seeed Studio XIAO ESP32-C6 latches the switches through relays and reads GaggiMate status over a local WebSocket to release brew after a shot.
 

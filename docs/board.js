@@ -8,7 +8,7 @@ const board = {
   [
    1,
    "Seeed Studio XIAO ESP32-C6",
-   "D10 firmware 5.0 · USB-C data cable"
+   "Pulsante firmware · USB-C data cable"
   ],
   [
    1,
@@ -118,7 +118,7 @@ const board = {
    "Scope",
    "",
    "",
-   "Use the nine-PC817C D10 layout only. Verify all parts and operating currents on your bench before installation."
+   "Use the nine-PC817C Pulsante layout only. Verify all parts and operating currents on your bench before installation."
   ],
   [
    2,
@@ -205,7 +205,7 @@ const board = {
    "01 Prepare",
    "HOLD: firmware",
    "Firmware 5.0",
-   "New D10 layout",
+   "New Pulsante layout",
    "Use the supplied XIAO ESP32-C6 source. Confirm power D10, brew D7 and steam D8."
   ],
   [

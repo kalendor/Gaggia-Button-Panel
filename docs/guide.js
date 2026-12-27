@@ -97,7 +97,7 @@ $('export').onclick=()=>{
   const csv=rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv'}));
-  a.download='Gaggia-D10-checklist.csv';
+  a.download='Pulsante-checklist.csv';
   a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 };
