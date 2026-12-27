@@ -180,29 +180,6 @@
                 </li>
             </ol>
             <div id="ics"></div>
-            <ol start="4">
-                <li>
-                    <h3>Build the button inputs</h3>At U1–U3 fit a 680 Ω feed and the reverse protection diode across
-                    pins 1 and 2, stripe toward pin 1. The switch completes the path to ground. Pin 4 has a 10 kΩ
-                    pull-up to 3.3 V, followed by 1 kΩ in series to the input. C1–C3 go from the filtered side to
-                    ground. A press pulls the input low.
-                </li>
-                <li>
-                    <h3>Build the six outputs</h3>At U4–U9 fit 330 Ω from each XIAO output to pin 1. Fit 47 kΩ across
-                    pins 1 and 2. Ground pins 2 and 3. Fit R22–R24 from the relay collectors to 5 V only. A HIGH from
-                    the XIAO makes the collector pull LOW. Remove any old direct-drive pull-downs.
-                </li>
-                <li>
-                    <h3>Feed both capacitor pairs</h3>Jumper C9 to 5 V. A9 holds C4 positive and B9 holds C5. Jumper C23
-                    to 3.3 V. A23 holds C6 positive and B23 holds C7. Connect all four other leads to ground. The
-                    electrolytic stripe marks negative. The ceramics can face either way.
-                </li>
-                <li>
-                    <h3>Run the insulated jumpers</h3>Work through W01–W24. A30 feeds the XIAO from 5 V, A29 is ground,
-                    and A28 supplies the 3.3 V rail from the XIAO. Use a separate free rail hole for each landing.
-                    Inspect each joint from the mirrored side. Check for shorts with all power removed.
-                </li>
-            </ol>
             <details>
                 <summary>All 34 passive components and both endpoints</summary>
                 <div id="passives"></div>
