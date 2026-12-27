@@ -344,10 +344,16 @@ pio run -e seeed_xiao_esp32c6 -t upload</pre>
                 setting. If the light and display both lose power, check channel 4 and accessory supply capacity with
                 the loads isolated. The panel LED alone cannot confirm a live supply.
             </details>
+            <h2>Author Notes</h2>
+            <details>
+                <summary>If using the waveshare 1.75 AMOLED</summary>I chose the Waveshare screen. It needs 5V power input which can
+                be supplied from the 5V Rail. I've also installed a LED bar tank light. When the power relay is activated, I jumpered 
+                it's output to relay 4 which sends 5V to the waveshare screen and tank light together. If using the stock lilygo screen,
+                power can be supplied from the LED pin header on the Gaggimate board.
+            </details>
         </section>
     </main>
-    <footer>Independent community build · Gaggia and GaggiMate are their owners’ marks. <a href="#top">Back to top ↑</a>
+    <footer>Independent community build · Gaggia and GaggiMate are trademarked and are unaffiliated with this project. <a href="#top">Back to top ↑</a>
     </footer>
 </body>
-
 </html>
