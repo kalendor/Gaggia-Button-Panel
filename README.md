@@ -1,6 +1,6 @@
 # Gaggia front panel controller · 5.0
 
-A three-button controller for a Gaggia Classic E24 with GaggiMate Pro. A Seeed Studio XIAO ESP32-C6 latches the switches through relays and reads GaggiMate status over a local WebSocket to release brew after a shot.
+A three-button controller for a Gaggia Classic Pro with GaggiMate Pro. A Seeed Studio XIAO ESP32-C6 latches the switches through relays and reads GaggiMate status over a local WebSocket to release brew after a shot.
 
 **[Open the illustrated build guide](https://kalendor.github.io/Gaggia-Button-Panel/)** · [Parts](docs/parts.csv) · [Placement](docs/01-components-symbols.svg) · [Jumpers](docs/02-connections-symbols.svg) · [Hole map](docs/holes.csv)
 
@@ -8,7 +8,7 @@ A three-button controller for a Gaggia Classic E24 with GaggiMate Pro. A Seeed S
 
 ## Before building
 
-This project targets the nine-PC817C D10 layout. Power drives IN1 and IN4 together, brew drives IN2 and steam drives IN3. Use LOW-trigger module inputs through the optocouplers. Verify actual LED and relay input currents, combined operation, reset behavior and rail polarity on an isolated low-voltage bench with all relay loads disconnected. The grounds are shared. No mains on the prototype board. Use a qualified technician for machine integration and retain all protective devices. Never leave heating unattended.
+This is an over built, over complicated ESP32 project that allows you to swap the stock rocker switches for 22mm LED lit momentary push buttons. I'm sure there are a hundred easier ways to make accomplish this, but this is how I did it.
 
 ## Firmware
 
